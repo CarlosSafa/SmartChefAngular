@@ -1,17 +1,17 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import {IonButton, IonContent, IonHeader, IonRouterLink, IonTitle, IonToolbar} from '@ionic/angular';
-import {RouterLink} from "@angular/router";
-
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonToggle,
+  IonButton, IonRouterLink, ToggleCustomEvent } from '@ionic/angular';
 @Component({
   selector: 'app-perfil',
   templateUrl: './perfil.page.html',
   styleUrls: ['./perfil.page.scss'],
-  imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButton, RouterLink, IonRouterLink],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonList, IonItem, IonIcon, IonToggle,
+    IonButton, RouterLink, IonRouterLink],
 })
-export class PerfilPage implements OnInit {
-  constructor() {}
-
-  ngOnInit() {}
+export class PerfilPage {
+  cambiarTema(evento: ToggleCustomEvent) {
+    const activado = evento.detail.checked; // true si el interruptor está encendido
+    document.documentElement.classList.toggle('ion-palette-dark', activado);
+  }
 }

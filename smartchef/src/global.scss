@@ -45,7 +45,9 @@
 
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+/* @import '@ionic/angular/css/palettes/dark.system.css'; */
+/* Ahora: se activa cuando <html> tiene la clase "ion-palette-dark" */
+@import '@ionic/angular/css/palettes/dark.class.css';
 
 /* ── Estilos generales de AquaPedia (al final) ── */
 h1, h2, h3, ion-title {
