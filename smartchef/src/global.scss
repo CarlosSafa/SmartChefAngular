@@ -9,6 +9,17 @@
  * https://ionicframework.com/docs/layout/global-stylesheets
  */
 
+/* ── Fuentes (al principio del fichero) ──────── */
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/700.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/lato/400.css';
+@import '@fontsource/lato/700.css';
+@import '@fontsource/poppins/600.css';
+@import '@fontsource/poppins/700.css';
+
+
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
 
@@ -35,3 +46,13 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* ── Estilos generales de AquaPedia (al final) ── */
+h1, h2, h3, ion-title {
+  font-family: var(--app-fuente-titulos);
+  letter-spacing: -0.01em;
+}
+ion-toolbar {
+  --background: var(--ion-background-color); /* la barra, del color del fondo */
+  --border-width: 0; /* sin línea debajo */
+}
