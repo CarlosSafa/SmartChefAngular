@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { bookOutline, waterOutline, pulseOutline, personOutline, water } from 'ionicons/icons';
+import {bookOutline, waterOutline, pulseOutline, personOutline, water, notificationsOutline} from 'ionicons/icons';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +10,7 @@ import { bookOutline, waterOutline, pulseOutline, personOutline, water } from 'i
 })
 export class AppComponent {
   constructor() {
-    addIcons({ bookOutline, waterOutline, pulseOutline, personOutline, water });
+    addIcons({ bookOutline, waterOutline, pulseOutline, personOutline, water, notificationsOutline });
 
   }
 
