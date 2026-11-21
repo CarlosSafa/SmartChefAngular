@@ -14,9 +14,24 @@ export const routes: Routes = [
         loadComponent: () => import('./paginas/especies/especies.page').then((m) => m.EspeciesPage),
       },
       {
+        path: 'especies/:id',
+        loadComponent: () => import('./paginas/especie-detalle/especie-detalle.page').then((m) => m.EspecieDetallePage),
+      },
+      {
         path: 'acuarios',
         loadComponent: () => import('./paginas/acuarios/acuarios.page').then((m) => m.AcuariosPage),
       },
+      {
+        path: 'acuarios/nuevo',
+        loadComponent: () => import('./paginas/acuario-nuevo/acuario-nuevo.page').then(m =>
+          m.AcuarioNuevoPage),
+      },
+      {
+        path: 'acuarios/:id',
+        loadComponent: () => import('./paginas/acuario-detalle/acuario-detalle.page').then(m =>
+          m.AcuarioDetallePage),
+      },
+
       {
         path: 'salud',
         loadComponent: () => import('./paginas/salud/salud.page').then((m) => m.SaludPage),
