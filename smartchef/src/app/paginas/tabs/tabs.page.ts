@@ -6,4 +6,9 @@ import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angu
   styleUrls: ['./tabs.page.scss'],
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
 })
-export class TabsPage {}
+export class TabsPage {
+  pestanaActiva = 'especies'; // una propiedad normal de la clase
+  cambiarPestana(evento: { tab: string }) {
+    this.pestanaActiva = evento.tab;
+  }
+}
