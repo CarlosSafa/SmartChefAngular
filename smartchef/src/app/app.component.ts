@@ -13,5 +13,4 @@ export class AppComponent {
     addIcons({ bookOutline, waterOutline, pulseOutline, personOutline, water, notificationsOutline });
 
   }
-
 }
