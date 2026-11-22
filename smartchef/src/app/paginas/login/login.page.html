@@ -1,11 +1,26 @@
-<ion-content class="ion-padding">
-  <div class="centrado">
-    <h1>AquaPedia</h1>
-    <p>Inicia sesión para continuar</p>
-    <ion-input label="Correo electrónico" labelPlacement="floating" type="email"></ion-input>
-    <ion-input label="Contraseña" labelPlacement="floating" type="password"></ion-input>
-    <ion-button expand="block" routerLink="/app/especies" routerDirection="root" replaceUrl>
-      Entrar
-    </ion-button>
+<ion-content [fullscreen]="true" class="login">
+  <!-- Zona 1: foto con la marca encima -->
+  <div class="portada">
+    <img src="assets/fotos/login.jpg" alt="imagen login" />
+    <div class="marca">
+      <div class="logo"><ion-icon name="water"></ion-icon> AquaPedia</div>
+      <p>Tu acuario, en buenas manos</p>
+    </div>
+  </div>
+  <!-- Zona 2: hoja blanca con el formulario -->
+  <div class="hoja">
+    <h1>Bienvenido</h1>
+    <p class="subtitulo">Inicia sesión para continuar</p>
+    <ion-input mode="md" fill="outline" label="Correo electrónico" labelPlacement="floating"
+               type="email">
+      <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+    </ion-input>
+    <ion-input mode="md" fill="outline" label="Contraseña" labelPlacement="floating" type="password">
+      <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+    <a class="olvido">¿Olvidaste la contraseña?</a>
+    <ion-button expand="block" routerLink="/app/especies" routerDirection="root">Entrar</ion-button>
+    <p class="registro">¿Aún no tienes cuenta? <a>Regístrate</a></p>
   </div>
 </ion-content>
