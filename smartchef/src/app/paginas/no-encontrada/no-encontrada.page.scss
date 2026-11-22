@@ -1,0 +1,15 @@
+.centro {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.codigo {
+  margin: 0;
+  text-align: center;
+  font-family: var(--app-fuente-titulos);
+  font-size: 72px;
+  font-weight: 700;
+  color: rgba(var(--ion-color-primary-rgb), .3);
+}

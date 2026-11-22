@@ -1,0 +1,8 @@
+<div class="vacio">
+  <div class="icono">
+    <ion-icon [name]="icono()" aria-hidden="true"></ion-icon>
+  </div>
+  <h3>{{ titulo() }}</h3>
+  <p>{{ texto() }}</p>
+  <ng-content /> <!-- el hueco: cada pantalla pone aquí su botón -->
+</div>

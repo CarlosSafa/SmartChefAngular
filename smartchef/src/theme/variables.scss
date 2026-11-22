@@ -1,78 +1,101 @@
 :root {
-  /* ── Tipografía ─────────────────────────────── */
+  /* ── Tipografía (las mismas del Figma: títulos con serifa, textos limpios) ── */
   --ion-font-family: 'Lato', system-ui, sans-serif; /* textos */
-  --app-fuente-titulos: 'Poppins', var(--ion-font-family); /* títulos (variable nuestra) */
-  /* ── Fondo y texto ──────────────────────────── */
-  --ion-background-color: #f4f7f6;
-  --ion-background-color-rgb: 244, 247, 246;
-  --ion-text-color: #0e2230;
-  --ion-text-color-rgb: 14, 34, 48;
+  --app-fuente-titulos: 'Playfair Display', Georgia, serif; /* títulos (variable nuestra) */
+
+  /* ── Fondo y texto: crema cálido ───────────── */
+  --ion-background-color: #f7f5f0;
+  --ion-background-color-rgb: 247, 245, 240;
+  --ion-text-color: #1f2a24;
+  --ion-text-color-rgb: 31, 42, 36;
+
   /* ── Colores con nombre ─────────────────────── */
-  --ion-color-primary: #0b6e79;
-  --ion-color-primary-rgb: 11, 110, 121;
+  /* primary: el verde de los botones del Figma */
+  --ion-color-primary: #2f6b4a;
+  --ion-color-primary-rgb: 47, 107, 74;
   --ion-color-primary-contrast: #ffffff;
   --ion-color-primary-contrast-rgb: 255, 255, 255;
-  --ion-color-primary-shade: #0a616a;
-  --ion-color-primary-tint: #237d86;
-  --ion-color-secondary: #2a9d8f;
-  --ion-color-secondary-rgb: 42, 157, 143;
+  --ion-color-primary-shade: #295e41;
+  --ion-color-primary-tint: #447a5c;
+
+  /* secondary: verde más claro para detalles */
+  --ion-color-secondary: #5c9a6f;
+  --ion-color-secondary-rgb: 92, 154, 111;
   --ion-color-secondary-contrast: #ffffff;
   --ion-color-secondary-contrast-rgb: 255, 255, 255;
-  --ion-color-secondary-shade: #258a7e;
-  --ion-color-secondary-tint: #3fa79a;
-  --ion-color-tertiary: #f2a65a;
-  --ion-color-tertiary-rgb: 242, 166, 90;
-  --ion-color-tertiary-contrast: #000000;
-  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
-  --ion-color-tertiary-shade: #d5924f;
-  --ion-color-tertiary-tint: #f3af6b;
+  --ion-color-secondary-shade: #518862;
+  --ion-color-secondary-tint: #6ca47d;
+
+  /* tertiary: el coral del botón «Generar lista de la compra» */
+  --ion-color-tertiary: #e2725b;
+  --ion-color-tertiary-rgb: 226, 114, 91;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #c76450;
+  --ion-color-tertiary-tint: #e5806b;
+
   --ion-color-success: #2f9e6b;
   --ion-color-success-rgb: 47, 158, 107;
   --ion-color-success-contrast: #ffffff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
   --ion-color-success-shade: #298b5e;
   --ion-color-success-tint: #44a87a;
+
   --ion-color-warning: #d98a1a;
   --ion-color-warning-rgb: 217, 138, 26;
   --ion-color-warning-contrast: #000000;
   --ion-color-warning-contrast-rgb: 0, 0, 0;
-  --ion-color-warning-shade: #bf7917;
+  --ion-color-warning-shade: #a8680f;
   --ion-color-warning-tint: #dd9531;
+
   --ion-color-danger: #d6534a;
   --ion-color-danger-rgb: 214, 83, 74;
   --ion-color-danger-contrast: #ffffff;
   --ion-color-danger-contrast-rgb: 255, 255, 255;
   --ion-color-danger-shade: #bc4941;
   --ion-color-danger-tint: #da635c;
-  --ion-color-medium: #6b7c86;
-  --ion-color-medium-rgb: 107, 124, 134;
+
+  --ion-color-medium: #6f7a72;
+  --ion-color-medium-rgb: 111, 122, 114;
   --ion-color-medium-contrast: #ffffff;
   --ion-color-medium-contrast-rgb: 255, 255, 255;
-  --ion-color-medium-shade: #5e6d76;
-  --ion-color-medium-tint: #7a8992;
-  /* ── Variables propias de AquaPedia ─────────── */
+  --ion-color-medium-shade: #626b64;
+  --ion-color-medium-tint: #7d8780;
+
+  /* ── Variables propias de SmartChef ─────────── */
   --app-superficie: #ffffff; /* fondo de tarjetas y listas */
-  --app-borde: #e3e9e8; /* líneas finas */
+  --app-borde: #e6e2d8; /* líneas finas */
+  --app-verde-suave: #e5efe6; /* la tarjeta de variedad y el fondo de las fotos */
+  --app-coral-suave: #fdeeea; /* fondo del botón de la lista de la compra */
   --app-radio: 16px; /* redondeo de tarjetas */
-  --app-sombra: 0 1px 2px rgba(14, 34, 48, .05), 0 4px 14px rgba(14, 34, 48, .07);
+  --app-sombra: 0 1px 2px rgba(31, 42, 36, .05), 0 4px 14px rgba(31, 42, 36, .07);
 }
+
 /* ── Modo oscuro ──────────────────────────────── */
 .ion-palette-dark {
-  --app-superficie: #121e24;
-  --app-borde: #1d2c33;
+  --app-superficie: #1a211d;
+  --app-borde: #29322c;
+  --app-verde-suave: #1f2e25;
+  --app-coral-suave: #33221e;
   --app-sombra: none;
-  --ion-color-primary: #5ec7bb; /* más claro: se lee mejor sobre fondo oscuro */
-  --ion-color-primary-rgb: 94, 199, 187;
-  --ion-color-primary-contrast: #0b1419;
-  --ion-color-primary-contrast-rgb: 11, 20, 25;
-  --ion-color-primary-shade: #53afa5;
-  --ion-color-primary-tint: #6ecdc2;
+
+  --ion-color-primary: #7cc49a; /* más claro: se lee mejor sobre fondo oscuro */
+  --ion-color-primary-rgb: 124, 196, 154;
+  --ion-color-primary-contrast: #0f1411;
+  --ion-color-primary-contrast-rgb: 15, 20, 17;
+  --ion-color-primary-shade: #6dac88;
+  --ion-color-primary-tint: #89caa4;
+
+  --ion-color-medium: #9aa59d;
+  --ion-color-medium-rgb: 154, 165, 157;
 }
+
 /* Ionic pone el fondo oscuro sobre <body>: lo sobrescribimos con la misma precisión */
-.ion-palette-dark.ios body {
-  --ion-background-color: #0b1419;
-  --ion-background-color-rgb: 11, 20, 25;
-  --ion-text-color: #e7eef0;
-  --ion-text-color-rgb: 231, 238, 240;
-  --ion-item-background: #121e24;
+.ion-palette-dark.ios body,
+.ion-palette-dark.md body {
+  --ion-background-color: #0f1411;
+  --ion-background-color-rgb: 15, 20, 17;
+  --ion-text-color: #ecefe9;
+  --ion-text-color-rgb: 236, 239, 233;
+  --ion-item-background: #1a211d;
 }

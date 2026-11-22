@@ -1,16 +1,20 @@
 <ion-tabs (ionTabsDidChange)="cambiarPestana($event)">
   <ion-tab-bar slot="bottom">
-    <ion-tab-button tab="especies">
-      <ion-icon [name]="pestanaActiva === 'especies' ? 'book' : 'book-outline'"></ion-icon>
-      <ion-label>Especies</ion-label>
+    <ion-tab-button tab="inicio">
+      <ion-icon [name]="pestanaActiva === 'inicio' ? 'home' : 'home-outline'"></ion-icon>
+      <ion-label>Inicio</ion-label>
     </ion-tab-button>
-    <ion-tab-button tab="acuarios">
-      <ion-icon [name]="pestanaActiva === 'acuarios' ? 'water' : 'water-outline'"></ion-icon>
-      <ion-label>Acuarios</ion-label>
+    <ion-tab-button tab="favoritos">
+      <ion-icon [name]="pestanaActiva === 'favoritos' ? 'heart' : 'heart-outline'"></ion-icon>
+      <ion-label>Favoritos</ion-label>
     </ion-tab-button>
-    <ion-tab-button tab="salud">
-      <ion-icon [name]="pestanaActiva === 'salud' ? 'pulse' : 'pulse-outline'"></ion-icon>
-      <ion-label>Salud</ion-label>
+    <ion-tab-button tab="compra">
+      <ion-icon [name]="pestanaActiva === 'compra' ? 'cart' : 'cart-outline'"></ion-icon>
+      <ion-label>Compra</ion-label>
+    </ion-tab-button>
+    <ion-tab-button tab="historial">
+      <ion-icon [name]="pestanaActiva === 'historial' ? 'calendar' : 'calendar-outline'"></ion-icon>
+      <ion-label>Historial</ion-label>
     </ion-tab-button>
     <ion-tab-button tab="perfil">
       <ion-icon [name]="pestanaActiva === 'perfil' ? 'person' : 'person-outline'"></ion-icon>

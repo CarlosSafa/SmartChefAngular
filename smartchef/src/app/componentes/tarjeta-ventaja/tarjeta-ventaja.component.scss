@@ -1,0 +1,26 @@
+:host { display: block; margin-bottom: 12px; }
+
+.ventaja {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: var(--app-radio);
+  background: var(--app-superficie);
+  box-shadow: var(--app-sombra);
+}
+
+.dibujo {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  color: var(--ion-color-primary);
+  background: var(--app-verde-suave);
+}
+
+h3 { margin: 0 0 4px; font-size: 16px; }
+p { margin: 0; font-size: 13px; line-height: 1.4; color: var(--ion-color-medium); }

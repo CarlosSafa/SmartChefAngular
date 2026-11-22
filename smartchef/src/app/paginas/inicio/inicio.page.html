@@ -1,0 +1,49 @@
+<ion-content [fullscreen]="true">
+  <div class="zona-segura">
+    <app-cabecera-pagina titulo="¡Hola, Carlos!" subtitulo="Vamos a comer rico y aprovechar lo que tienes." />
+  </div>
+
+  <div class="contenido">
+    <app-tarjeta-variedad [consumidos]="numGrupos" />
+
+    <ion-button expand="block" class="despensa" routerLink="/app/inicio/despensa">
+      <ion-icon slot="start" name="basket-outline" aria-hidden="true"></ion-icon>
+      Gestionar despensa
+    </ion-button>
+
+    <ion-searchbar placeholder="Buscar receta…" [(ngModel)]="busqueda"></ion-searchbar>
+
+    <h2 class="titulo-seccion">Aplicar filtros</h2>
+    <div class="filtros">
+      @for (nombre of filtroIngredientes(); track nombre) {
+        <ion-chip class="pildora activo" (click)="quitarIngrediente(nombre)">
+          <ion-label>{{ nombre }}</ion-label>
+          <ion-icon name="close" aria-label="Quitar filtro"></ion-icon>
+        </ion-chip>
+      }
+      @for (etiqueta of filtroEtiquetas(); track etiqueta) {
+        <ion-chip class="pildora activo" (click)="quitarEtiqueta(etiqueta)">
+          <ion-label>{{ textosEtiqueta[etiqueta] }}</ion-label>
+          <ion-icon name="close" aria-label="Quitar filtro"></ion-icon>
+        </ion-chip>
+      }
+      <ion-chip class="pildora" routerLink="/app/inicio/preferencias">
+        <ion-icon name="add" aria-hidden="true"></ion-icon>
+        <ion-label>Agregar</ion-label>
+      </ion-chip>
+    </div>
+
+    <h2 class="titulo-seccion">
+      {{ hayFiltros ? 'Filtrado por tus preferencias' : 'Sugerido para Carlos hoy' }}
+    </h2>
+
+    @for (receta of recetasVisibles; track receta.id; let i = $index) {
+      <app-tarjeta-receta class="entrada" [style.--orden]="i" [receta]="receta" />
+    } @empty {
+      <app-estado-vacio icono="search-outline" titulo="Sin resultados"
+                        texto="Prueba con otro nombre o quita algún filtro.">
+        <ion-button fill="outline" (click)="limpiar()">Quitar filtros</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+</ion-content>

@@ -1,0 +1,156 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="sobre-foto">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/inicio" text=""></ion-back-button>
+    </ion-buttons>
+    @if (receta; as r) {
+      <ion-buttons slot="end">
+        <ion-button class="redondo" (click)="favorita(r)" aria-label="Marcar como favorita">
+          <ion-icon slot="icon-only" [name]="r.favorita ? 'heart' : 'heart-outline'"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (receta; as r) {
+    <!-- Foto grande con el título encima -->
+    <div class="hero">
+      <img [src]="r.foto" [alt]="r.nombre" />
+      <div class="titulo-foto">
+        <h1>{{ r.nombre }}</h1>
+        <p>{{ r.subtitulo }}</p>
+      </div>
+    </div>
+
+    <div class="hoja">
+      <div class="datos-clave">
+        <div><span>Tiempo</span><strong>{{ r.tiempoMin }} min</strong></div>
+        <div><span>Dificultad</span><strong>{{ textosDificultad[r.dificultad] }}</strong></div>
+        <div><span>Calorías</span><strong>{{ r.calorias }} kcal</strong></div>
+        <div><span>Proteína</span><strong>{{ r.proteinaG }} g</strong></div>
+      </div>
+
+      <div class="etiquetas">
+        <app-chip-ingredientes [receta]="r" />
+        @for (e of r.etiquetas; track e) {
+          <span class="etiqueta">{{ textosEtiqueta[e] }}</span>
+        }
+      </div>
+
+      <!-- Solo las favoritas se guardan en una colección -->
+      @if (r.favorita) {
+        <ion-list [inset]="true" class="coleccion">
+          <ion-item>
+            <ion-icon slot="start" name="folder-open-outline" color="primary" aria-hidden="true"></ion-icon>
+            <ion-select label="Colección" interface="action-sheet" placeholder="Elige"
+                        cancelText="Cancelar" [value]="r.coleccion" (ionChange)="elegirColeccion(r, $event)">
+              @for (c of colecciones(); track c) {
+                <ion-select-option [value]="c">{{ c }}</ion-select-option>
+              }
+            </ion-select>
+          </ion-item>
+        </ion-list>
+      }
+
+      <h2 class="titulo-seccion">
+        Ingredientes para {{ r.raciones }} {{ r.raciones === 1 ? 'persona' : 'personas' }}
+      </h2>
+      <ion-list [inset]="true" class="ingredientes">
+        @for (i of r.ingredientes; track i.nombre) {
+          <ion-item>
+            @if (tengo(i.nombre)) {
+              <ion-icon slot="start" name="checkmark-circle" color="primary" aria-label="Lo tienes"></ion-icon>
+            } @else {
+              <ion-icon slot="start" name="ellipse-outline" color="tertiary" aria-label="Te falta"></ion-icon>
+            }
+            <ion-label [class.falta]="!tengo(i.nombre)">{{ i.nombre }}</ion-label>
+            <ion-note slot="end">{{ i.cantidad }}</ion-note>
+          </ion-item>
+        }
+      </ion-list>
+
+      @if (numFaltan(r) === 0) {
+        <div class="confirmacion">
+          <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          <span>¡Tienes todo lo necesario para cocinarla!</span>
+        </div>
+      } @else if (mensajeLista) {
+        <div class="confirmacion">
+          <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+          <span>{{ mensajeLista }}</span>
+          <ion-button fill="clear" size="small" routerLink="/app/compra">Ver lista</ion-button>
+        </div>
+      } @else {
+        <ion-button expand="block" fill="outline" color="tertiary" class="lista" (click)="generarLista(r)">
+          <ion-icon slot="start" name="cart-outline" aria-hidden="true"></ion-icon>
+          Generar lista de la compra ({{ numFaltan(r) }})
+        </ion-button>
+      }
+
+      <h2 class="titulo-seccion">Paso a paso</h2>
+      <ol class="pasos">
+        @for (paso of r.pasos; track $index) {
+          <li><span class="numero">{{ $index + 1 }}</span><p>{{ paso }}</p></li>
+        }
+      </ol>
+
+      <div class="acciones">
+        <ion-button expand="block" [routerLink]="['/cocinar', r.id]">
+          <ion-icon slot="start" name="play" aria-hidden="true"></ion-icon>
+          Empezar a cocinar
+        </ion-button>
+        @if (cocinadaHoy) {
+          <div class="confirmacion">
+            <ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+            <span>Apuntada en tu historial de hoy.</span>
+            <ion-button fill="clear" size="small" routerLink="/app/historial">Ver</ion-button>
+          </div>
+        } @else {
+          <ion-button expand="block" fill="outline" (click)="modalAbierto = true">
+            <ion-icon slot="start" name="checkmark-done-outline" aria-hidden="true"></ion-icon>
+            Marcar como cocinada hoy
+          </ion-button>
+        }
+      </div>
+    </div>
+
+    <!-- Hoja que sube desde abajo para apuntarla en el historial -->
+    <ion-modal [isOpen]="modalAbierto" (didDismiss)="modalAbierto = false"
+               [initialBreakpoint]="0.65" [breakpoints]="[0, 0.65, 0.95]">
+      <ng-template>
+        <ion-content class="ion-padding">
+          <div class="cabecera-modal">
+            <h2>¿Qué tal ha salido?</h2>
+            <ion-button fill="clear" (click)="modalAbierto = false">Cancelar</ion-button>
+          </div>
+          <p class="ayuda">La apuntamos en tu historial de esta semana.</p>
+
+          <ion-segment [(ngModel)]="momento">
+            <ion-segment-button value="COMIDA"><ion-label>Comida</ion-label></ion-segment-button>
+            <ion-segment-button value="CENA"><ion-label>Cena</ion-label></ion-segment-button>
+          </ion-segment>
+
+          <ion-list [inset]="true">
+            <ion-item>
+              <ion-toggle [(ngModel)]="repetiria">La volvería a cocinar</ion-toggle>
+            </ion-item>
+          </ion-list>
+
+          <ion-textarea mode="md" fill="outline" label="Notas (opcional)" labelPlacement="floating"
+                        placeholder="Ej.: con menos sal" [autoGrow]="true" [(ngModel)]="nota"></ion-textarea>
+
+          <ion-button expand="block" (click)="guardarCocinada(r)">Guardar en el historial</ion-button>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  } @else {
+    <div class="zona-segura">
+      <app-estado-vacio icono="restaurant-outline" titulo="Receta no encontrada"
+                        texto="Puede que se haya retirado.">
+        <ion-button fill="outline" routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
+      </app-estado-vacio>
+    </div>
+  }
+</ion-content>

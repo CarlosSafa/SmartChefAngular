@@ -1,24 +1,8 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-
 /* ── Fuentes (al principio del fichero) ──────── */
-@import '@fontsource/space-grotesk/400.css';
-@import '@fontsource/space-grotesk/700.css';
 @import '@fontsource/playfair-display/600.css';
 @import '@fontsource/playfair-display/700.css';
 @import '@fontsource/lato/400.css';
 @import '@fontsource/lato/700.css';
-@import '@fontsource/poppins/600.css';
-@import '@fontsource/poppins/700.css';
-
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
@@ -36,29 +20,22 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-/* @import '@ionic/angular/css/palettes/dark.system.css'; */
-/* Ahora: se activa cuando <html> tiene la clase "ion-palette-dark" */
+/* Modo oscuro: se activa cuando <html> tiene la clase "ion-palette-dark" */
 @import '@ionic/angular/css/palettes/dark.class.css';
 
-/* ── Estilos generales de AquaPedia (al final) ── */
+/* ── Estilos generales de SmartChef (al final) ── */
 h1, h2, h3, ion-title {
   font-family: var(--app-fuente-titulos);
+  font-weight: 700;
   letter-spacing: -0.01em;
 }
+
 ion-toolbar {
   --background: var(--ion-background-color); /* la barra, del color del fondo */
   --border-width: 0; /* sin línea debajo */
 }
-/* Botones: menos mayúsculas, más redondeados, más altos */
+
+/* Botones: sin mayúsculas, redondeados y altos */
 ion-button {
   --border-radius: 12px;
   text-transform: none;
@@ -66,6 +43,7 @@ ion-button {
   letter-spacing: 0;
   min-height: 46px;
 }
+
 /* Tarjetas: blancas, redondeadas, sombra suave, sin margen de serie */
 ion-card {
   --background: var(--app-superficie);
@@ -73,6 +51,7 @@ ion-card {
   box-shadow: var(--app-sombra);
   margin: 0;
 }
+
 /* Buscador: blanco con borde fino */
 ion-searchbar {
   --background: var(--app-superficie);
@@ -80,8 +59,67 @@ ion-searchbar {
   --box-shadow: 0 0 0 1px var(--app-borde);
   --placeholder-color: var(--ion-color-medium);
 }
+
 /* Listas agrupadas con esquinas redondeadas */
 ion-list.list-inset { /* Ionic añade esta clase con [inset]="true" */
   border-radius: var(--app-radio);
   box-shadow: 0 0 0 1px var(--app-borde);
+}
+
+/* Campos de texto con borde, como en el Figma */
+ion-input, ion-textarea {
+  --border-radius: 12px;
+  --border-color: var(--app-borde);
+  --highlight-color-focused: var(--ion-color-primary);
+}
+
+/* Chips en forma de píldora: blancos con borde; el activo, verde */
+ion-chip.pildora {
+  --background: var(--app-superficie);
+  --color: var(--ion-text-color);
+  border: 1px solid var(--app-borde);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0; /* que no se aplasten */
+}
+ion-chip.pildora.activo {
+  --background: rgba(var(--ion-color-primary-rgb), .12);
+  --color: var(--ion-color-primary);
+  border-color: var(--ion-color-primary);
+}
+
+/* Títulos de sección pequeños en mayúsculas, como en los Ajustes del móvil */
+.titulo-grupo {
+  margin: 20px 4px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+/* Títulos de sección con serifa ("Aplicar filtros", "Sugerido para…") */
+.titulo-seccion {
+  margin: 22px 0 10px;
+  font-size: 19px;
+}
+
+/* Pantallas de pestaña sin ion-header: respetamos la muesca del móvil */
+.zona-segura {
+  padding-top: calc(12px + var(--ion-safe-area-top, 0px));
+}
+
+/* ── Tarjetas que entran escalonadas (paso 23) ── */
+.entrada {
+  animation: aparecer 0.4s ease-out both;
+  animation-delay: calc(var(--orden, 0) * 60ms); /* cada una, 60 ms después de la anterior */
+}
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+/* Respeta a quien ha desactivado las animaciones en su móvil */
+@media (prefers-reduced-motion: reduce) {
+  .entrada { animation: none; }
 }

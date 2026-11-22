@@ -1,7 +1,15 @@
 import { Component } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import {bookOutline, waterOutline, pulseOutline, personOutline, water, notificationsOutline} from 'ionicons/icons';
+import {
+  add, alertCircleOutline, banOutline, basketOutline, bulbOutline, calendar, calendarOutline, cart, cartOutline, checkbox,
+  checkmark, checkmarkCircle, checkmarkCircleOutline, checkmarkDoneOutline, chevronBack, chevronForward,
+  close, ellipseOutline, flameOutline, flashOutline, folderOpenOutline, folderOutline, heart, heartOutline,
+  home, homeOutline, informationCircleOutline, leaf, leafOutline, lockClosedOutline, logOutOutline,
+  mailOutline, moonOutline, notificationsOutline, nutrition, optionsOutline, person, personOutline, play,
+  removeCircleOutline, restaurantOutline, sadOutline, searchOutline, sparklesOutline, sunnyOutline,
+  timeOutline, timerOutline, trashOutline, walletOutline,
+} from 'ionicons/icons';
 
 @Component({
   selector: 'app-root',
@@ -10,7 +18,15 @@ import {bookOutline, waterOutline, pulseOutline, personOutline, water, notificat
 })
 export class AppComponent {
   constructor() {
-    addIcons({ bookOutline, waterOutline, pulseOutline, personOutline, water, notificationsOutline });
-
+    // Registramos todos los iconos que usa la app (en el HTML se escriben con guiones)
+    addIcons({
+      add, alertCircleOutline, banOutline, basketOutline, bulbOutline, calendar, calendarOutline, cart, cartOutline, checkbox,
+      checkmark, checkmarkCircle, checkmarkCircleOutline, checkmarkDoneOutline, chevronBack, chevronForward,
+      close, ellipseOutline, flameOutline, flashOutline, folderOpenOutline, folderOutline, heart, heartOutline,
+      home, homeOutline, informationCircleOutline, leaf, leafOutline, lockClosedOutline, logOutOutline,
+      mailOutline, moonOutline, notificationsOutline, nutrition, optionsOutline, person, personOutline, play,
+      removeCircleOutline, restaurantOutline, sadOutline, searchOutline, sparklesOutline, sunnyOutline,
+      timeOutline, timerOutline, trashOutline, walletOutline,
+    });
   }
 }

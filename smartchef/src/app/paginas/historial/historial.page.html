@@ -1,0 +1,68 @@
+<ion-content [fullscreen]="true">
+  <div class="zona-segura">
+    <app-cabecera-pagina titulo="Historial semanal"
+                         subtitulo="Revisa lo que cocinaste y asegura tu variedad alimentaria." />
+  </div>
+
+  <div class="contenido">
+    <!-- Análisis calculado a partir de lo que ha comido -->
+    <div class="analisis">
+      <h3>Análisis de la semana</h3>
+      <p>¡Buen trabajo, Carlos! Llevas {{ historial().length }} platos y has cubierto
+        <strong>{{ numCubiertos }} de 12</strong> grupos de alimentos.</p>
+      @if (gruposQueFaltan.length > 0) {
+        <p class="consejo">Para la próxima, prueba a incluir: {{ gruposQueFaltan.join(', ') }}.</p>
+      }
+    </div>
+
+    <ion-segment [(ngModel)]="filtro">
+      <ion-segment-button value="TODAS"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="COMIDA"><ion-label>Comidas</ion-label></ion-segment-button>
+      <ion-segment-button value="CENA"><ion-label>Cenas</ion-label></ion-segment-button>
+    </ion-segment>
+
+    @if (visibles.length > 0) {
+      <ion-list [inset]="true">
+        @for (r of visibles; track r.id) {
+          <ion-item-sliding>
+            <ion-item [routerLink]="['/app/inicio/receta', r.receta.id]" [button]="true" [detail]="false">
+              <div slot="start" class="fecha">
+                <strong>{{ r.dia }}</strong>
+                <span>{{ r.fecha }}</span>
+              </div>
+              <ion-label>
+                <h3>{{ r.receta.nombre }}</h3>
+                <div class="chips">
+                  <span class="chip">{{ r.receta.enfoque }}</span>
+                  @switch (r.momento) {
+                    @case ('COMIDA') { <span class="momento"><ion-icon name="sunny-outline" aria-hidden="true"></ion-icon> Comida</span> }
+                    @case ('CENA') { <span class="momento"><ion-icon name="moon-outline" aria-hidden="true"></ion-icon> Cena</span> }
+                  }
+                </div>
+                @if (r.nota) {
+                  <p class="nota">«{{ r.nota }}»</p>
+                }
+              </ion-label>
+              <ion-icon slot="end" [name]="r.repetiria ? 'checkmark-circle-outline' : 'remove-circle-outline'"
+                        [color]="r.repetiria ? 'primary' : 'medium'" aria-label="¿La repetiría?"></ion-icon>
+            </ion-item>
+            <ion-item-options side="end">
+              <ion-item-option color="danger" (click)="borrar(r)">Borrar</ion-item-option>
+            </ion-item-options>
+          </ion-item-sliding>
+        }
+      </ion-list>
+    } @else {
+      <app-estado-vacio icono="calendar-outline" titulo="Nada apuntado"
+                        texto="Registra lo que cocines para ver tu variedad semanal.">
+        <ion-button routerLink="/app/historial/nuevo">Registrar comida</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/app/historial/nuevo" aria-label="Registrar comida">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

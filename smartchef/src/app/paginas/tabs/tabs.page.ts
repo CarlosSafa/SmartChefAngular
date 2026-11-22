@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angular';
+
 @Component({
   selector: 'app-tabs',
   templateUrl: './tabs.page.html',
@@ -7,7 +8,8 @@ import { IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel } from '@ionic/angu
   imports: [IonTabs, IonTabBar, IonTabButton, IonIcon, IonLabel],
 })
 export class TabsPage {
-  pestanaActiva = 'especies'; // una propiedad normal de la clase
+  pestanaActiva = 'inicio'; // una propiedad normal de la clase
+
   cambiarPestana(evento: { tab: string }) {
     this.pestanaActiva = evento.tab;
   }

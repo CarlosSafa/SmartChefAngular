@@ -1,0 +1,12 @@
+.chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Colores suaves: el color al 14 % de fondo y el color puro en el texto */
+.completo { color: var(--ion-color-primary); background: rgba(var(--ion-color-primary-rgb), .12); }
+.casi     { color: var(--ion-color-secondary-shade); background: rgba(var(--ion-color-secondary-rgb), .16); }
+.faltan   { color: var(--ion-color-warning-shade); background: rgba(var(--ion-color-warning-rgb), .16); }

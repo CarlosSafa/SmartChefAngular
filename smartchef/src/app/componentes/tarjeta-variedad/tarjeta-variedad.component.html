@@ -1,0 +1,14 @@
+<div class="tarjeta">
+  <div class="arriba">
+    <span class="antetitulo">Variedad semanal</span>
+    <span class="nivel" [class.baja]="porcentaje < 40">{{ nivel }}</span>
+  </div>
+
+  <h2>Has consumido {{ consumidos() }}/{{ total() }} grupos alimentarios</h2>
+
+  <div class="meta">
+    <span>Meta de diversidad</span>
+    <strong>{{ porcentaje }}% completado</strong>
+  </div>
+  <ion-progress-bar [value]="porcentaje / 100"></ion-progress-bar>
+</div>

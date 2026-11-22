@@ -1,0 +1,13 @@
+<div class="cabecera">
+  <div class="textos">
+    <h1>{{ titulo() }}</h1>
+    @if (subtitulo()) {
+      <p>{{ subtitulo() }}</p>
+    }
+  </div>
+  @if (conAvatar()) {
+    <a class="avatar" routerLink="/app/perfil" aria-label="Mi perfil">
+      <ion-icon name="nutrition" aria-hidden="true"></ion-icon>
+    </a>
+  }
+</div>

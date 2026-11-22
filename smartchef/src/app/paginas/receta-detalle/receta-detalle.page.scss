@@ -1,0 +1,155 @@
+/* Barra superior transparente sobre la foto */
+ion-toolbar.sobre-foto {
+  --background: transparent;
+}
+
+/* Botones redondos blancos: modificamos el botón atrás de Ionic */
+ion-back-button,
+ion-button.redondo {
+  --background: rgba(255, 255, 255, .92);
+  --border-radius: 50%;
+  --padding-start: 0;
+  --padding-end: 0;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2);
+}
+ion-back-button { --color: #1f2a24; --icon-font-size: 20px; }
+ion-button.redondo { --color: var(--ion-color-tertiary); }
+
+/* Foto grande con el título encima.
+   Con [fullscreen] Ionic deja arriba un hueco del alto de la cabecera (--offset-top):
+   con un margen negativo subimos la foto para que llegue hasta el borde de la pantalla */
+.hero {
+  position: relative;
+  height: calc(340px + var(--offset-top, 0px));
+  margin-top: calc(var(--offset-top, 0px) * -1);
+  background: var(--app-verde-suave);
+
+  img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  &::after { /* degradado para que el título blanco se lea */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0%, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, .65) 100%);
+  }
+}
+
+.titulo-foto {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 44px;
+  z-index: 1;
+  color: #fff;
+
+  h1 { margin: 0; font-size: 28px; line-height: 1.15; }
+  p { margin: 4px 0 0; font-size: 13px; opacity: .9; }
+}
+
+/* Hoja que se monta sobre la foto (la misma técnica que en el login) */
+.hoja {
+  position: relative;
+  z-index: 2;
+  margin-top: -24px;
+  border-radius: 24px 24px 0 0;
+  background: var(--ion-background-color);
+  padding: 20px 16px 32px;
+}
+
+.datos-clave {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--app-borde);
+
+  div { text-align: center; }
+  span { display: block; font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ion-color-medium); }
+  strong { display: block; margin-top: 2px; font-size: 14px; }
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.etiqueta {
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--app-superficie);
+  border: 1px solid var(--app-borde);
+  color: var(--ion-color-medium);
+}
+
+ion-list { margin: 0; }
+ion-list.coleccion { margin-top: 14px; }
+
+.ingredientes {
+  ion-item { --min-height: 44px; font-size: 14px; }
+  ion-note { font-size: 13px; color: var(--ion-text-color); font-weight: 700; }
+  .falta { color: var(--ion-color-medium); }
+}
+
+/* El botón coral de la lista de la compra, con fondo suave */
+ion-button.lista {
+  --background: var(--app-coral-suave);
+  --border-width: 1px;
+  margin-top: 14px;
+}
+
+.pasos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li { display: flex; gap: 12px; margin-bottom: 14px; }
+  p { margin: 0; font-size: 14px; line-height: 1.5; }
+}
+
+.numero {
+  flex-shrink: 0;
+  font-family: var(--app-fuente-titulos);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  min-width: 18px;
+}
+
+.acciones {
+  margin-top: 20px;
+
+  ion-button { margin-bottom: 10px; }
+}
+
+/* La ventana "¿Qué tal ha salido?" */
+.cabecera-modal { display: flex; justify-content: space-between; align-items: center; h2 { margin: 0; } }
+.ayuda { color: var(--ion-color-medium); margin: 0 0 16px; font-size: 14px; }
+ion-modal ion-list { margin: 16px 0; }
+ion-modal ion-textarea { margin-bottom: 16px; }
+
+/* Mensaje verde de "hecho" que sustituye al botón */
+.confirmacion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 6px 6px 6px 12px;
+  min-height: 46px;
+  border-radius: 12px;
+  font-size: 14px;
+  background: var(--app-verde-suave);
+  color: var(--ion-color-primary);
+
+  ion-icon { font-size: 20px; flex-shrink: 0; }
+  span { flex: 1; color: var(--ion-text-color); }
+  ion-button { margin: 0; min-height: 32px; }
+}

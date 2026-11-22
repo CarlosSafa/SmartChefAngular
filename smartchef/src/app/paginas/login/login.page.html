@@ -1,26 +1,38 @@
 <ion-content [fullscreen]="true" class="login">
   <!-- Zona 1: foto con la marca encima -->
   <div class="portada">
-    <img src="assets/fotos/login.jpg" alt="imagen login" />
+    <img src="assets/fotos/login.jpg" alt="Bowl de verduras y cereales visto desde arriba" />
+    <div class="logo"><ion-icon name="leaf" aria-hidden="true"></ion-icon> SmartChef</div>
     <div class="marca">
-      <div class="logo"><ion-icon name="water"></ion-icon> AquaPedia</div>
-      <p>Tu acuario, en buenas manos</p>
+      <h2>Tu próxima comida empieza aquí.</h2>
+      <p>Recetas ricas, simples y pensadas para lo que ya tienes.</p>
     </div>
   </div>
-  <!-- Zona 2: hoja blanca con el formulario -->
+
+  <!-- Zona 2: hoja con el formulario -->
   <div class="hoja">
-    <h1>Bienvenido</h1>
-    <p class="subtitulo">Inicia sesión para continuar</p>
-    <ion-input mode="md" fill="outline" label="Correo electrónico" labelPlacement="floating"
-               type="email">
+    <p class="antetitulo">Empieza a cocinar mejor</p>
+    <h1>Iniciar sesión</h1>
+    <p class="subtitulo">Guarda favoritos, organiza tu despensa y recibe sugerencias para ti.</p>
+
+    <ion-input mode="md" fill="outline" label="Tu correo electrónico" labelPlacement="floating" type="email"
+               [(ngModel)]="correo" errorText="Escribe un correo válido" [class.ion-invalid]="correoMal"
+               [class.ion-touched]="correoMal">
       <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
     </ion-input>
-    <ion-input mode="md" fill="outline" label="Contraseña" labelPlacement="floating" type="password">
+    <ion-input mode="md" fill="outline" label="Tu contraseña" labelPlacement="floating" type="password"
+               [(ngModel)]="contrasena">
       <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
       <ion-input-password-toggle slot="end"></ion-input-password-toggle>
     </ion-input>
+
     <a class="olvido">¿Olvidaste la contraseña?</a>
-    <ion-button expand="block" routerLink="/app/especies" routerDirection="root">Entrar</ion-button>
-    <p class="registro">¿Aún no tienes cuenta? <a>Regístrate</a></p>
+
+    <!-- routerDirection="root" vacía la pila de Ionic y [replaceUrl]="true" borra el login del historial
+         del navegador: después de entrar, la flecha "atrás" ya no vuelve aquí -->
+    <ion-button expand="block" [disabled]="!formularioListo"
+                routerLink="/app/inicio" routerDirection="root" [replaceUrl]="true">Iniciar sesión</ion-button>
+
+    <p class="registro">¿Aún no tienes cuenta? <a routerLink="/registro" [replaceUrl]="true">Regístrate</a></p>
   </div>
 </ion-content>

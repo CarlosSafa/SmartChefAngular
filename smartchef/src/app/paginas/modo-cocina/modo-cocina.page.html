@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true">
+  @if (receta; as r) {
+    <div class="pantalla">
+      <div class="arriba">
+        <ion-button fill="clear" color="medium" [routerLink]="['/app/inicio/receta', r.id]"
+                    routerDirection="back" aria-label="Salir del modo cocina">
+          <ion-icon slot="icon-only" name="close"></ion-icon>
+        </ion-button>
+        <span>Paso {{ paso + 1 }} de {{ r.pasos.length }}</span>
+      </div>
+      <ion-progress-bar [value]="(paso + 1) / r.pasos.length"></ion-progress-bar>
+
+      <p class="receta">{{ r.nombre }}</p>
+      <div class="numero">{{ paso + 1 }}</div>
+      <p class="texto">{{ r.pasos[paso] }}</p>
+
+      <div class="botones">
+        <ion-button fill="outline" [disabled]="paso === 0" (click)="paso = paso - 1">
+          <ion-icon slot="start" name="chevron-back" aria-hidden="true"></ion-icon>
+          Anterior
+        </ion-button>
+
+        @if (esUltimo(r)) {
+          <ion-button (click)="terminar(r)" routerLink="/app/historial" routerDirection="root">
+            Terminar
+            <ion-icon slot="end" name="checkmark" aria-hidden="true"></ion-icon>
+          </ion-button>
+        } @else {
+          <ion-button (click)="paso = paso + 1">
+            Siguiente
+            <ion-icon slot="end" name="chevron-forward" aria-hidden="true"></ion-icon>
+          </ion-button>
+        }
+      </div>
+    </div>
+  } @else {
+    <app-estado-vacio icono="restaurant-outline" titulo="Receta no encontrada">
+      <ion-button routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>

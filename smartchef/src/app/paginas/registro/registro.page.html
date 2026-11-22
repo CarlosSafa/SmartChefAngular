@@ -1,0 +1,43 @@
+<ion-content [fullscreen]="true" class="registro">
+  <!-- Zona 1: foto con la marca encima (la misma técnica que en el login) -->
+  <div class="portada">
+    <img src="assets/fotos/login.jpg" alt="Bowl de verduras y cereales visto desde arriba" />
+    <div class="logo"><ion-icon name="leaf" aria-hidden="true"></ion-icon> SmartChef</div>
+    <div class="marca">
+      <h2>Tu próxima comida empieza aquí.</h2>
+      <p>Recetas ricas, simples y pensadas para lo que ya tienes.</p>
+    </div>
+  </div>
+
+  <!-- Zona 2: hoja con el formulario -->
+  <div class="hoja">
+    <p class="antetitulo">Empieza a cocinar mejor</p>
+    <h1>Crea tu cuenta</h1>
+    <p class="subtitulo">Guarda favoritos, organiza tu despensa y recibe sugerencias para ti.</p>
+
+    <ion-input mode="md" fill="outline" label="Tu nombre" labelPlacement="floating" [(ngModel)]="nombre">
+      <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+    </ion-input>
+    <ion-input mode="md" fill="outline" label="Tu correo electrónico" labelPlacement="floating" type="email"
+               [(ngModel)]="correo" errorText="Escribe un correo válido" [class.ion-invalid]="correoMal"
+               [class.ion-touched]="correoMal">
+      <ion-icon slot="start" name="mail-outline" aria-hidden="true"></ion-icon>
+    </ion-input>
+    <ion-input mode="md" fill="outline" label="Crea una contraseña" labelPlacement="floating" type="password"
+               [(ngModel)]="contrasena" helperText="Mínimo 6 caracteres">
+      <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+      <ion-input-password-toggle slot="end"></ion-input-password-toggle>
+    </ion-input>
+
+    <ion-checkbox labelPlacement="end" [(ngModel)]="aceptaTerminos">
+      Acepto los términos y la política de privacidad.
+    </ion-checkbox>
+
+    <!-- Solo se puede pulsar con todo rellenado. [replaceUrl]="true": tras crear la cuenta,
+         la flecha "atrás" del navegador ya no vuelve a esta pantalla -->
+    <ion-button expand="block" [disabled]="!formularioListo"
+                routerLink="/app/inicio" routerDirection="root" [replaceUrl]="true">Crear mi cuenta</ion-button>
+
+    <p class="registro">¿Ya tienes cuenta? <a routerLink="/login" [replaceUrl]="true">Inicia sesión</a></p>
+  </div>
+</ion-content>

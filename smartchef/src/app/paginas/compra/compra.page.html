@@ -1,0 +1,79 @@
+<ion-content [fullscreen]="true">
+  <div class="zona-segura">
+    <app-cabecera-pagina titulo="Lista de compra" subtitulo="Haz un seguimiento mientras compras." />
+  </div>
+
+  <div class="contenido">
+    <!-- Apuntar algo a mano -->
+    <div class="formulario">
+      <ion-input mode="md" fill="outline" placeholder="¿Qué necesitas comprar?" [(ngModel)]="nuevo"
+                 (keyup.enter)="anadir()" aria-label="Producto">
+        <ion-icon slot="start" name="cart-outline" aria-hidden="true"></ion-icon>
+      </ion-input>
+      <div class="fila">
+        <ion-input mode="md" fill="outline" placeholder="Cantidad" [(ngModel)]="cantidad"
+                   (keyup.enter)="anadir()" aria-label="Cantidad"></ion-input>
+        <ion-select mode="md" fill="outline" interface="action-sheet" cancelText="Cancelar"
+                    [(ngModel)]="categoria" aria-label="Sección del súper">
+          @for (c of categorias; track c) {
+            <ion-select-option [value]="c">{{ textosCategoria[c] }}</ion-select-option>
+          }
+        </ion-select>
+        <ion-button (click)="anadir()" [disabled]="nuevo.trim() === '' || yaApuntado" aria-label="Añadir a la lista">
+          <ion-icon slot="icon-only" name="add"></ion-icon>
+        </ion-button>
+      </div>
+      @if (yaApuntado) {
+        <p class="mensaje aviso">Ya está en tu lista.</p>
+      } @else if (enDespensa) {
+        <p class="mensaje info">Ojo: ya tienes «{{ enDespensa }}» en la despensa.</p>
+      }
+    </div>
+
+    @if (lista().length > 0) {
+      <div class="resumen">
+        <span><strong>{{ pendientes }}</strong> pendientes · {{ comprados }} en el carrito</span>
+      </div>
+
+      @for (categoria of categorias; track categoria) {
+        @if (itemsDe(categoria).length > 0) {
+          <h2 class="titulo-seccion">{{ textosCategoria[categoria] }}</h2>
+          <ion-list [inset]="true">
+            @for (item of itemsDe(categoria); track item.nombre) {
+              <ion-item-sliding>
+                <ion-item>
+                  <ion-checkbox slot="start" [checked]="item.comprado" (ionChange)="marcar(item)"
+                                aria-label="Comprado"></ion-checkbox>
+                  <ion-label [class.tachado]="item.comprado">{{ item.nombre }}</ion-label>
+                  <ion-note slot="end">{{ item.cantidad }}</ion-note>
+                </ion-item>
+                <ion-item-options side="end">
+                  <ion-item-option color="danger" (click)="borrar(item)">Borrar</ion-item-option>
+                </ion-item-options>
+              </ion-item-sliding>
+            }
+          </ion-list>
+        }
+      }
+
+      @if (comprados > 0) {
+        <ion-button expand="block" class="guardar" (click)="guardarEnDespensa()">
+          <ion-icon slot="start" name="basket-outline" aria-hidden="true"></ion-icon>
+          Guardar lo comprado en la despensa ({{ comprados }})
+        </ion-button>
+      }
+
+      <div class="consejo">
+        <p><ion-icon name="sparkles-outline" aria-hidden="true"></ion-icon>
+          <strong>¡Elegir bien también es comer saludable!</strong></p>
+        <p>Opta por ingredientes frescos, variados y nutritivos. Lee las etiquetas y elige alimentos
+          con menos azúcares añadidos.</p>
+      </div>
+    } @else {
+      <app-estado-vacio icono="cart-outline" titulo="Tu lista está vacía"
+                        texto="Apunta algo arriba o abre una receta y pulsa «Generar lista de la compra».">
+        <ion-button routerLink="/app/inicio">Buscar recetas</ion-button>
+      </app-estado-vacio>
+    }
+  </div>
+</ion-content>

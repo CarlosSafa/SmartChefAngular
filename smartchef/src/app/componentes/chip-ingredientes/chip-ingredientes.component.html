@@ -1,0 +1,11 @@
+@switch (numFaltan) {
+  @case (0) {
+    <span class="chip completo">¡Tienes todo!</span>
+  }
+  @case (1) {
+    <span class="chip casi">Te falta 1 ingrediente</span>
+  }
+  @default {
+    <span class="chip faltan">Te faltan {{ numFaltan }} ingredientes</span>
+  }
+}

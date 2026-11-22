@@ -1,0 +1,69 @@
+.contenido { padding: 0 16px 32px; }
+
+.resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ion-color-medium);
+
+  strong { color: var(--ion-text-color); }
+}
+
+.titulo-seccion { margin-top: 16px; }
+
+ion-list { margin: 0; }
+
+ion-checkbox {
+  --size: 20px;
+  --checkbox-background-checked: var(--ion-color-primary);
+  margin-inline-end: 12px;
+}
+
+ion-note { font-size: 13px; color: var(--ion-text-color); font-weight: 700; }
+
+/* Lo comprado se tacha y se aclara */
+.tachado {
+  text-decoration: line-through;
+  color: var(--ion-color-medium);
+}
+
+.consejo {
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: var(--app-radio);
+  background: var(--app-verde-suave);
+  font-size: 14px;
+  line-height: 1.5;
+
+  p { margin: 0 0 6px; }
+  ion-icon { color: var(--ion-color-primary); vertical-align: -2px; margin-right: 4px; }
+}
+ion-button.guardar { margin-top: 20px; }
+
+/* Formulario de "Añadir a la lista" */
+.formulario { margin-bottom: 18px; }
+
+.fila { /* cantidad, sección y botón en la misma fila */
+  display: grid;
+  grid-template-columns: 1fr 1.3fr auto;
+  gap: 8px;
+  margin-top: 10px;
+
+  ion-button { margin: 0; height: 56px; width: 56px; --padding-start: 0; --padding-end: 0; }
+}
+
+ion-select {
+  --border-radius: 12px;
+  --border-color: var(--app-borde);
+  --highlight-color-focused: var(--ion-color-primary);
+  font-size: 14px;
+}
+
+.mensaje {
+  margin: 8px 4px 0;
+  font-size: 13px;
+
+  &.aviso { color: var(--ion-color-warning-shade); }
+  &.info { color: var(--ion-color-medium); }
+}

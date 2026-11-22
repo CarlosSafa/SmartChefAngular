@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'smartchef',
-  webDir: 'www'
+  appId: 'es.dam.smartchef', // identificador único, como un paquete de Java
+  appName: 'SmartChef', // el nombre que sale bajo el icono
+  webDir: 'www',
 };
 
 export default config;

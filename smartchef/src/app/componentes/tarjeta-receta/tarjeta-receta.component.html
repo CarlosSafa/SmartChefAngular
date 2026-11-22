@@ -1,0 +1,23 @@
+<ion-card>
+  <!-- Toda la tarjeta es un enlace a la ficha… -->
+  <a class="enlace" [routerLink]="['/app/inicio/receta', receta().id]">
+    <div class="foto">
+      <img [src]="receta().foto" [alt]="receta().nombre" loading="lazy" />
+    </div>
+
+    <div class="cuerpo">
+      <app-chip-ingredientes [receta]="receta()" />
+      <h3>{{ receta().nombre }}</h3>
+      <div class="meta">
+        <span><ion-icon name="time-outline" aria-hidden="true"></ion-icon>{{ receta().tiempoMin }} min</span>
+        <span><ion-icon name="flash-outline" aria-hidden="true"></ion-icon>{{ textosDificultad[receta().dificultad] }}</span>
+        <span><ion-icon name="flame-outline" aria-hidden="true"></ion-icon>{{ receta().calorias }} kcal</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- …menos el corazón, que va fuera del enlace para que al tocarlo no se abra la receta -->
+  <button class="favorita" (click)="favorita()" aria-label="Favorita">
+    <ion-icon [name]="receta().favorita ? 'heart' : 'heart-outline'"></ion-icon>
+  </button>
+</ion-card>

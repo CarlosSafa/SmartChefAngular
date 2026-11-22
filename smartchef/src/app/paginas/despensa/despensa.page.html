@@ -1,0 +1,85 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/inicio"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <app-cabecera-pagina titulo="Ingredientes en casa"
+                       subtitulo="Añade lo que tienes en tu despensa para descubrir recetas que puedas preparar ya mismo." />
+
+  <div class="contenido">
+    <h2 class="titulo-seccion">Añadir nuevo ingrediente</h2>
+    <ion-input mode="md" fill="outline" placeholder="Escribe un ingrediente (ej. Cebolla)…"
+               [(ngModel)]="nuevo" (keyup.enter)="anadir(nuevo)" aria-label="Nuevo ingrediente">
+      <ion-icon slot="start" name="search-outline" aria-hidden="true"></ion-icon>
+    </ion-input>
+    <div class="anadir">
+      <ion-input mode="md" fill="outline" placeholder="Cantidad (opcional)"
+                 [(ngModel)]="cantidad" (keyup.enter)="anadir(nuevo)" aria-label="Cantidad"></ion-input>
+      <ion-button (click)="anadir(nuevo)" [disabled]="nuevo.trim() === '' || yaLoTengo !== ''">
+        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>
+        Añadir
+      </ion-button>
+    </div>
+
+    <!-- Mensajes debajo del formulario -->
+    @if (yaLoTengo) {
+      <p class="mensaje aviso"><ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+        Ya tienes «{{ yaLoTengo }}» en la despensa.</p>
+    } @else if (ultimoAnadido) {
+      <p class="mensaje hecho"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
+        Añadido: {{ ultimoAnadido }}</p>
+    }
+
+    @if (sugerencias.length > 0) {
+      <h2 class="titulo-seccion">Sugerencias rápidas</h2>
+      <div class="sugerencias">
+        @for (s of sugerencias; track s) {
+          <ion-chip class="pildora" (click)="anadir(s)">
+            <ion-icon name="add" aria-hidden="true"></ion-icon>
+            <ion-label>{{ s }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+    }
+
+    <div class="cabecera-lista">
+      <h2 class="titulo-seccion">En mi cocina ({{ despensa().length }})</h2>
+      @if (despensa().length > 0) {
+        <ion-button fill="clear" size="small" (click)="vaciar()">Vaciar todo</ion-button>
+      }
+    </div>
+
+    @if (despensa().length > 0) {
+      <ion-list [inset]="true">
+        @for (ingrediente of despensa(); track ingrediente.id) {
+          <ion-item>
+            <ion-icon slot="start" name="checkbox" color="primary" aria-hidden="true"></ion-icon>
+            <ion-label>
+              <h3>{{ ingrediente.nombre }}</h3>
+              @if (ingrediente.cantidad) {
+                <p>{{ ingrediente.cantidad }}</p>
+              }
+            </ion-label>
+            <ion-button slot="end" fill="clear" color="medium" (click)="quitar(ingrediente.id)"
+                        aria-label="Quitar ingrediente">
+              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+          </ion-item>
+        }
+      </ion-list>
+    } @else {
+      <app-estado-vacio icono="basket-outline" titulo="Tu despensa está vacía"
+                        texto="Añade lo que tengas en la nevera y te diremos qué puedes cocinar.">
+        <div class="consejo">
+          <p class="antetitulo"><ion-icon name="bulb-outline" aria-hidden="true"></ion-icon> Consejo del chef</p>
+          <p>Mantener al día tus ingredientes te ayuda a evitar el desperdicio de comida y facilita
+            la planificación de tus cenas semanales.</p>
+        </div>
+      </app-estado-vacio>
+    }
+  </div>
+</ion-content>

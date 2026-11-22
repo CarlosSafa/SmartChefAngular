@@ -1,0 +1,22 @@
+<ion-content [fullscreen]="true">
+  <div class="contenido">
+    <div class="logo">
+      <span class="sello"><ion-icon name="leaf" aria-hidden="true"></ion-icon></span>
+      SmartChef
+    </div>
+
+    <h1>Tu asistente de cocina inteligente</h1>
+
+    @for (v of ventajas; track v.titulo; let i = $index) {
+      <app-tarjeta-ventaja class="entrada" [style.--orden]="i"
+                           [icono]="v.icono" [titulo]="v.titulo" [texto]="v.texto" />
+    }
+
+    <div class="botones">
+      <!-- [replaceUrl]="true": esta pantalla se sustituye en el historial del navegador,
+           así la flecha "atrás" no vuelve aquí -->
+      <ion-button expand="block" routerLink="/registro" [replaceUrl]="true">Crear mi cuenta</ion-button>
+      <ion-button expand="block" fill="outline" routerLink="/login" [replaceUrl]="true">Ya tengo cuenta</ion-button>
+    </div>
+  </div>
+</ion-content>

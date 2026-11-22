@@ -1,0 +1,65 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/historial"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Registrar comida</ion-title>
+    <ion-buttons slot="end">
+      <ion-button [strong]="true" (click)="guardar()" routerLink="/app/historial" routerDirection="back">
+        Guardar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="contenido">
+    <!-- Grupo 1: qué y cuándo -->
+    <p class="titulo-grupo">¿Qué has cocinado?</p>
+    <ion-list [inset]="true">
+      <ion-item>
+        <ion-select label="Receta" interface="action-sheet" cancelText="Cancelar" [(ngModel)]="recetaId">
+          @for (r of recetas(); track r.id) {
+            <ion-select-option [value]="r.id">{{ r.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      <ion-item>
+        <ion-label>Día</ion-label>
+        <ion-datetime-button datetime="fecha-comida" slot="end"></ion-datetime-button>
+      </ion-item>
+    </ion-list>
+
+    <!-- Grupo 2: elegir una opción entre pocas -->
+    <p class="titulo-grupo">Momento del día</p>
+    <ion-segment [(ngModel)]="momento">
+      <ion-segment-button value="COMIDA"><ion-label>Comida</ion-label></ion-segment-button>
+      <ion-segment-button value="CENA"><ion-label>Cena</ion-label></ion-segment-button>
+    </ion-segment>
+
+    <!-- Grupo 3: valoración -->
+    <p class="titulo-grupo">Valoración</p>
+    <ion-list [inset]="true">
+      <ion-item>
+        <ion-toggle [(ngModel)]="repetiria">La volvería a cocinar</ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <ion-textarea mode="md" fill="outline" label="Notas" labelPlacement="floating"
+                  placeholder="Ej.: me sobró para el día siguiente" [autoGrow]="true" [counter]="true"
+                  maxlength="120" [(ngModel)]="nota"></ion-textarea>
+
+    <ion-button expand="block" (click)="guardar()" routerLink="/app/historial" routerDirection="back">
+      Guardar en el historial
+    </ion-button>
+  </div>
+
+  <!-- El calendario vive dentro de una ventana que se abre al tocar la fecha -->
+  <ion-modal [keepContentsMounted]="true">
+    <ng-template>
+      <ion-datetime id="fecha-comida" presentation="date" locale="es-ES" [firstDayOfWeek]="1"
+                    [max]="hoy" [(ngModel)]="fecha"
+                    [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar"></ion-datetime>
+    </ng-template>
+  </ion-modal>
+</ion-content>

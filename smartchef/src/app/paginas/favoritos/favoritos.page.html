@@ -1,0 +1,70 @@
+<ion-content [fullscreen]="true">
+  <div class="zona-segura">
+    <app-cabecera-pagina titulo="Tus favoritos" subtitulo="Organizados por tus carpetas personalizadas." />
+  </div>
+
+  @if (favoritas.length > 0) {
+    <!-- Chips para ver una sola colección -->
+    <div class="filtros">
+      <ion-chip class="pildora" [class.activo]="elegida === 'TODAS'" (click)="elegida = 'TODAS'">
+        Todas ({{ favoritas.length }})
+      </ion-chip>
+      @for (c of colecciones(); track c) {
+        <ion-chip class="pildora" [class.activo]="elegida === c" (click)="elegida = c">{{ c }}</ion-chip>
+      }
+    </div>
+
+    <div class="contenido">
+      @for (c of coleccionesVisibles; track c) {
+        <h2 class="titulo-seccion">
+          <ion-icon name="folder-outline" aria-hidden="true"></ion-icon> {{ c }}
+        </h2>
+        @for (receta of recetasDe(c); track receta.id; let i = $index) {
+          <app-tarjeta-receta class="entrada" [style.--orden]="i" [receta]="receta" />
+        } @empty {
+          <p class="vacia">Aún no hay recetas aquí. Abre una receta favorita y elige esta colección en su ficha.</p>
+        }
+      }
+
+      @if (elegida === 'TODAS' && sinColeccion.length > 0) {
+        <h2 class="titulo-seccion">Sin colección</h2>
+        @for (receta of sinColeccion; track receta.id) {
+          <app-tarjeta-receta [receta]="receta" />
+        }
+      }
+    </div>
+  } @else {
+    <app-estado-vacio icono="heart-outline" titulo="Aún no tienes favoritas"
+                      texto="Toca el corazón de una receta para guardarla aquí.">
+      <ion-button routerLink="/app/inicio">Descubrir recetas</ion-button>
+    </app-estado-vacio>
+  }
+
+  <!-- Botón flotante: nueva colección -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="modalAbierto = true" aria-label="Nueva colección">
+      <ion-icon name="folder-open-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <ion-modal [isOpen]="modalAbierto" (didDismiss)="modalAbierto = false"
+             [initialBreakpoint]="0.4" [breakpoints]="[0, 0.4, 0.8]">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="cabecera-modal">
+          <h2>Nueva colección</h2>
+          <ion-button fill="clear" (click)="modalAbierto = false">Cancelar</ion-button>
+        </div>
+        <ion-input mode="md" fill="outline" label="Nombre" labelPlacement="floating"
+                   placeholder="Ej.: Cenas en 15 minutos" [counter]="true" maxlength="30"
+                   [(ngModel)]="nuevaColeccion"></ion-input>
+        @if (nombreRepetido) {
+          <p class="aviso">Ya tienes una colección con ese nombre.</p>
+        }
+        <ion-button expand="block" [disabled]="nuevaColeccion.trim() === '' || nombreRepetido" (click)="crear()">
+          Crear colección
+        </ion-button>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+</ion-content>

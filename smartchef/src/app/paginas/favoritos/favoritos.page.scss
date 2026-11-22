@@ -1,0 +1,35 @@
+.contenido { padding: 0 16px 90px; } /* abajo, espacio para que el FAB no tape la última tarjeta */
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 4px;
+  overflow-x: auto; /* si no caben, se desplazan en horizontal */
+  scrollbar-width: none; /* sin barra de scroll visible */
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ion-icon { color: var(--ion-color-primary); font-size: 18px; }
+}
+
+.vacia {
+  margin: 0 0 8px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed var(--app-borde);
+  font-size: 13px;
+  color: var(--ion-color-medium);
+}
+
+ion-fab-button {
+  --border-radius: 16px; /* cuadrado redondeado en vez de círculo */
+  --box-shadow: 0 6px 16px rgba(var(--ion-color-primary-rgb), .4);
+}
+
+.cabecera-modal { display: flex; justify-content: space-between; align-items: center; h2 { margin: 0; } }
+ion-modal ion-input { margin: 12px 0 16px; }
+.aviso { margin: -8px 4px 12px; font-size: 13px; color: var(--ion-color-warning-shade); }

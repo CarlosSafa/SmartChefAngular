@@ -1,40 +1,57 @@
 import { Routes } from '@angular/router';
+
 export const routes: Routes = [
-  { path: '', redirectTo: 'login', pathMatch: 'full' },
-// ── Fuera del menú ───────────────────────────────────────────
+  { path: '', redirectTo: 'bienvenida', pathMatch: 'full' },
+
+  // ── Fuera del menú ───────────────────────────────────────────
+  { path: 'bienvenida',
+    loadComponent: () => import('./paginas/bienvenida/bienvenida.page').then(m => m.BienvenidaPage) },
   { path: 'login',
     loadComponent: () => import('./paginas/login/login.page').then(m => m.LoginPage) },
-// ── Dentro del menú ──────────────────────────────────────────
+  { path: 'registro',
+    loadComponent: () => import('./paginas/registro/registro.page').then(m => m.RegistroPage) },
+
+  // ── Dentro del menú ──────────────────────────────────────────
   { path: 'app',
     loadComponent: () => import('./paginas/tabs/tabs.page').then(m => m.TabsPage),
     children: [
-      { path: 'especies',
-        loadComponent: () => import('./paginas/especies/especies.page').then(m => m.EspeciesPage) },
-      { path: 'especies/:id',
-        loadComponent: () => import('./paginas/especie-detalle/especie-detalle.page').then(m =>
-          m.EspecieDetallePage) },
-      { path: 'acuarios',
-        loadComponent: () => import('./paginas/acuarios/acuarios.page').then(m => m.AcuariosPage) },
-      { path: 'acuarios/nuevo',
-        loadComponent: () => import('./paginas/acuario-nuevo/acuario-nuevo.page').then(m =>
-          m.AcuarioNuevoPage) },
-      { path: 'acuarios/:id',
-        loadComponent: () => import('./paginas/acuario-detalle/acuario-detalle.page').then(m =>
-          m.AcuarioDetallePage) },
-      { path: 'salud',
-        loadComponent: () => import('./paginas/salud/salud.page').then(m => m.SaludPage) },
+      // Pestaña Inicio (y lo que se abre desde ella). Las rutas fijas, antes que la de :id
+      { path: 'inicio',
+        loadComponent: () => import('./paginas/inicio/inicio.page').then(m => m.InicioPage) },
+      { path: 'inicio/despensa',
+        loadComponent: () => import('./paginas/despensa/despensa.page').then(m => m.DespensaPage) },
+      { path: 'inicio/preferencias',
+        loadComponent: () => import('./paginas/preferencias/preferencias.page').then(m =>
+          m.PreferenciasPage) },
+      { path: 'inicio/receta/:id',
+        loadComponent: () => import('./paginas/receta-detalle/receta-detalle.page').then(m =>
+          m.RecetaDetallePage) },
+
+      { path: 'favoritos',
+        loadComponent: () => import('./paginas/favoritos/favoritos.page').then(m => m.FavoritosPage) },
+
+      { path: 'compra',
+        loadComponent: () => import('./paginas/compra/compra.page').then(m => m.CompraPage) },
+
+      { path: 'historial',
+        loadComponent: () => import('./paginas/historial/historial.page').then(m => m.HistorialPage) },
+      { path: 'historial/nuevo',
+        loadComponent: () => import('./paginas/registro-comida/registro-comida.page').then(m =>
+          m.RegistroComidaPage) },
+
       { path: 'perfil',
         loadComponent: () => import('./paginas/perfil/perfil.page').then(m => m.PerfilPage) },
-      { path: '', redirectTo: 'especies', pathMatch: 'full' },
+
+      { path: '', redirectTo: 'inicio', pathMatch: 'full' },
     ],
   },
-// ── Pantalla completa, sin menú ──────────────────────────────
-  { path: 'notificaciones',
-    loadComponent: () => import('./paginas/notificaciones/notificaciones.page').then(m =>
-      m.NotificacionesPage) },
-// ── Cualquier otra dirección: SIEMPRE LA ÚLTIMA ──────────────
+
+  // ── Pantalla completa, sin menú: modo cocina paso a paso ─────
+  { path: 'cocinar/:id',
+    loadComponent: () => import('./paginas/modo-cocina/modo-cocina.page').then(m => m.ModoCocinaPage) },
+
+  // ── Cualquier otra dirección: SIEMPRE LA ÚLTIMA ──────────────
   { path: '**',
     loadComponent: () => import('./paginas/no-encontrada/no-encontrada.page').then(m =>
       m.NoEncontradaPage) },
 ];
-

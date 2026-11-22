@@ -1,0 +1,65 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/inicio"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <app-cabecera-pagina titulo="Seleccionar preferencias"
+                       subtitulo="Selecciona lo que quieres usar y filtra a tu gusto." />
+
+  <div class="contenido">
+    <h2 class="titulo-seccion">¿Qué quieres usar hoy?</h2>
+    <p class="ayuda">Toca los ingredientes de tu despensa que quieras gastar.</p>
+
+    @if (despensa().length > 0) {
+      <div class="chips">
+        @for (i of despensa(); track i.id) {
+          <ion-chip class="pildora" [class.activo]="filtroIngredientes().includes(i.nombre)"
+                    (click)="alternarIngrediente(i.nombre)">
+            @if (filtroIngredientes().includes(i.nombre)) {
+              <ion-icon name="checkmark" aria-hidden="true"></ion-icon>
+            }
+            <ion-label>{{ i.nombre }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+    } @else {
+      <app-estado-vacio icono="basket-outline" titulo="No hay nada en la despensa"
+                        texto="Añade ingredientes para poder elegir cuáles usar.">
+        <ion-button fill="outline" routerLink="/app/inicio/despensa">Ir a la despensa</ion-button>
+      </app-estado-vacio>
+    }
+
+    <h2 class="titulo-seccion">Filtros dietéticos y prácticos</h2>
+    <div class="rejilla">
+      @for (e of etiquetas; track e.valor) {
+        <button class="opcion" [class.activo]="filtroEtiquetas().includes(e.valor)"
+                (click)="alternarEtiqueta(e.valor)">
+          <ion-icon [name]="e.icono" aria-hidden="true"></ion-icon>
+          {{ e.texto }}
+        </button>
+      }
+    </div>
+
+    <ion-button expand="block" class="buscar" routerLink="/app/inicio" routerDirection="back"
+                [disabled]="numResultados === 0">
+      @if (numResultados === 0) {
+        Ninguna receta con estos filtros
+      } @else {
+        Buscar recetas disponibles ({{ numResultados }})
+      }
+    </ion-button>
+    @if (hayFiltros) {
+      <ion-button expand="block" fill="clear" (click)="limpiar()">Quitar todos los filtros</ion-button>
+    }
+
+    <div class="animo">
+      <p><strong>¡Dale a tu cuerpo lo que se merece!</strong></p>
+      <p>Frutas, verduras, cereales y alimentos frescos pueden convertir cada comida en una dosis de
+        energía y bienestar. ¡Come sano, siéntete increíble y disfruta de cada bocado!</p>
+    </div>
+  </div>
+</ion-content>

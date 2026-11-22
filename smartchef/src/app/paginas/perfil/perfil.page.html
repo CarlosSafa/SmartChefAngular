@@ -1,23 +1,76 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>perfil</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">perfil</ion-title>
-    </ion-toolbar>
-  </ion-header>
-  <ion-button color="danger" fill="outline" expand="block" routerLink="/login" routerDirection="root">
-    Cerrar sesión
-  </ion-button>
+  <div class="cabecera-perfil">
+    <div class="avatar">C</div>
+    <h2>Carlos</h2>
+    <p>carlos&#64;smartchef.es</p>
+
+    <div class="estadisticas">
+      <div><strong>{{ numFavoritas }}</strong><span>Favoritas</span></div>
+      <div><strong>{{ numCocinadas }}</strong><span>Cocinadas</span></div>
+      <div><strong>{{ numDespensa }}</strong><span>En despensa</span></div>
+    </div>
+  </div>
+
+  <p class="titulo-grupo">Preferencias</p>
   <ion-list [inset]="true">
     <ion-item>
-      <ion-icon slot="start" name="moon-outline"></ion-icon>
-      <ion-toggle (ionChange)="cambiarTema($event)">Modo oscuro</ion-toggle>
+      <ion-icon slot="start" name="moon-outline" aria-hidden="true"></ion-icon>
+      <ion-toggle [checked]="oscuro" (ionChange)="cambiarTema($event)">Modo oscuro</ion-toggle>
+    </ion-item>
+    <ion-item>
+      <ion-icon slot="start" name="notifications-outline" aria-hidden="true"></ion-icon>
+      <ion-toggle [checked]="true">Recordarme registrar la cena</ion-toggle>
+    </ion-item>
+    <ion-item [button]="true" [detail]="true" routerLink="/app/inicio/preferencias">
+      <ion-icon slot="start" name="options-outline" aria-hidden="true"></ion-icon>
+      <ion-label>Mis filtros de recetas</ion-label>
+    </ion-item>
+    <ion-item [button]="true" [detail]="true" routerLink="/app/inicio/despensa">
+      <ion-icon slot="start" name="basket-outline" aria-hidden="true"></ion-icon>
+      <ion-label>Mi despensa</ion-label>
     </ion-item>
   </ion-list>
 
+  <ion-list [inset]="true">
+    <ion-item [button]="true" [detail]="true" (click)="creditosAbiertos = true">
+      <ion-icon slot="start" name="information-circle-outline" aria-hidden="true"></ion-icon>
+      <ion-label>Acerca de y créditos de las fotos</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <ion-list [inset]="true">
+    <ion-item [button]="true" routerLink="/login" routerDirection="root" [replaceUrl]="true" class="salir">
+      <ion-icon slot="start" name="log-out-outline" color="danger" aria-hidden="true"></ion-icon>
+      <ion-label color="danger">Cerrar sesión</ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Ventana "Acerca de y créditos" (paso 12.4 del manual) -->
+  <ion-modal [isOpen]="creditosAbiertos" (didDismiss)="creditosAbiertos = false"
+             [initialBreakpoint]="0.75" [breakpoints]="[0, 0.75, 1]">
+    <ng-template>
+      <ion-content class="ion-padding">
+        <div class="cabecera-modal">
+          <h2>Acerca de SmartChef</h2>
+          <ion-button fill="clear" (click)="creditosAbiertos = false">Cerrar</ion-button>
+        </div>
+        <p class="ayuda">Proyecto de 2º DAM hecho con Angular e Ionic. Versión 1.0.</p>
+
+        <p class="titulo-grupo">Créditos de las fotos</p>
+        <p class="ayuda">Todas son de Wikimedia Commons y tienen licencia libre.</p>
+        <ion-list [inset]="true">
+          @for (c of creditos; track c.foto) {
+            <ion-item>
+              <ion-avatar slot="start"><img [src]="c.foto" alt="" /></ion-avatar>
+              <ion-label>
+                <h3>{{ c.plato }}</h3>
+                <p>Autor: {{ c.autor }}</p>
+              </ion-label>
+              <ion-note slot="end">{{ c.licencia }}</ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

@@ -1,13 +1,9 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>no-encontrada</ion-title>
-  </ion-toolbar>
-</ion-header>
-
 <ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">no-encontrada</ion-title>
-    </ion-toolbar>
-  </ion-header>
+  <div class="centro">
+    <p class="codigo">404</p>
+    <app-estado-vacio icono="sad-outline" titulo="Esta página se nos ha quemado"
+                      texto="La dirección que buscas no existe o se ha movido.">
+      <ion-button routerLink="/app/inicio" routerDirection="root">Volver al inicio</ion-button>
+    </app-estado-vacio>
+  </div>
 </ion-content>
