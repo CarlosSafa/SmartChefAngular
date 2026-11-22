@@ -11,3 +11,50 @@ ion-searchbar {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+.contador { font-family: var(--ion-font-family); font-size: 14px; font-weight: 400; color: var(--ion-color-medium); }
+
+.fin { text-align: center; font-size: 13px; color: var(--ion-color-medium); margin: 4px 0 0; }
+
+/* Acceso a la zona del chef (solo chef y admin) */
+.zona-chef {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: var(--app-radio);
+  background: var(--ion-color-primary);
+  color: var(--ion-color-primary-contrast);
+  text-decoration: none;
+  font-size: 13px;
+
+  ion-icon:first-child { font-size: 26px; }
+  span { flex: 1; }
+  strong { font-size: 15px; }
+}
+
+/* Aviso de lo que caduca pronto */
+.usa-pronto {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--app-radio);
+  background: var(--app-coral-suave);
+  font-size: 14px;
+
+  ul { margin: 6px 0 10px; padding-left: 18px; }
+  li { margin-bottom: 2px; }
+  ion-button { margin: 0; min-height: 34px; --border-color: var(--ion-color-tertiary); --color: var(--ion-color-tertiary-shade); }
+}
+
+.antetitulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--ion-color-tertiary-shade);
+}

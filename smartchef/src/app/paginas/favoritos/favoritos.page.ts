@@ -25,7 +25,7 @@ export class FavoritosPage {
 
   // Como RECETAS es un signal, en cuanto cambia una favorita esta lista se repinta sola
   get favoritas(): Receta[] {
-    return RECETAS().filter(r => r.favorita);
+    return RECETAS().filter(r => r.favorita && r.estado === 'PUBLICADA');
   }
 
   // Las colecciones que hay que pintar según el chip elegido

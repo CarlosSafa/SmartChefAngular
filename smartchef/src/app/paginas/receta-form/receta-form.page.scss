@@ -1,0 +1,88 @@
+.contenido { padding: 4px 16px 40px; }
+
+.titulo-grupo { margin: 22px 4px 8px; }
+
+ion-input, ion-textarea, ion-select { margin-bottom: 10px; }
+
+ion-select {
+  --border-radius: 12px;
+  --border-color: var(--app-borde);
+  --highlight-color-focused: var(--ion-color-primary);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  &.tres { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+/* Selector de foto: miniaturas que se desplazan en horizontal */
+.fotos {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.foto {
+  flex-shrink: 0;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  background: none;
+  cursor: pointer;
+
+  img { display: block; width: 84px; height: 64px; object-fit: cover; border-radius: 10px; }
+  &.elegida { border-color: var(--ion-color-primary); }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Cada fila de ingrediente: nombre | cantidad | sección | quitar */
+.ingrediente {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1.2fr auto;
+  gap: 6px;
+  align-items: start;
+
+  ion-input, ion-select { font-size: 14px; }
+  ion-button { margin: 8px 0 0; }
+}
+
+.paso {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  ion-textarea { flex: 1; }
+  ion-button { margin: 8px 0 0; }
+}
+
+.numero {
+  margin-top: 14px;
+  font-family: var(--app-fuente-titulos);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  min-width: 18px;
+}
+
+ion-list.publicar { margin: 20px 0 6px; }
+
+.ayuda { margin: 0 4px 16px; font-size: 13px; color: var(--ion-color-medium); }
+
+.errores {
+  margin: 0 0 16px;
+  padding: 12px 12px 12px 28px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ion-color-warning-shade);
+  background: rgba(var(--ion-color-warning-rgb), .14);
+}

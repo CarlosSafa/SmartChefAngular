@@ -30,7 +30,17 @@
         <div><span>Dificultad</span><strong>{{ textosDificultad[r.dificultad] }}</strong></div>
         <div><span>Calorías</span><strong>{{ r.calorias }} kcal</strong></div>
         <div><span>Proteína</span><strong>{{ r.proteinaG }} g</strong></div>
+        <div><span>Coste</span><strong>{{ euros(r.costeRacion) }}</strong></div>
       </div>
+      <p class="autor">Receta de <strong>{{ r.autor }}</strong> · {{ euros(r.costeRacion * r.raciones) }} en total
+        ({{ r.raciones }} {{ r.raciones === 1 ? 'ración' : 'raciones' }})</p>
+
+      @if (r.estado !== 'PUBLICADA') {
+        <div class="aviso-estado">
+          <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+          {{ r.estado === 'BORRADOR' ? 'Es un borrador: todavía no sale en el catálogo.' : 'Esta receta se ha retirado del catálogo.' }}
+        </div>
+      }
 
       <div class="etiquetas">
         <app-chip-ingredientes [receta]="r" />

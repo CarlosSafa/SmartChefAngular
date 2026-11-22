@@ -1,0 +1,147 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/perfil/recetas" text="Cancelar"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ editando ? 'Editar receta' : 'Nueva receta' }}</ion-title>
+    @if (form && esGestor()) {
+      <ion-buttons slot="end">
+        <ion-button [strong]="true" [disabled]="errores.length > 0" (click)="guardar()"
+                    routerLink="/app/perfil/recetas" routerDirection="back">Guardar</ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (!esGestor()) {
+    <app-estado-vacio icono="lock-closed-outline" titulo="Solo para chefs"
+                      texto="Necesitas una cuenta de chef o de administrador." />
+  } @else if (noEncontrada) {
+    <app-estado-vacio icono="restaurant-outline" titulo="Receta no encontrada">
+      <ion-button routerLink="/app/perfil/recetas" routerDirection="back">Volver</ion-button>
+    </app-estado-vacio>
+  } @else if (form) {
+    <div class="contenido">
+      <!-- 1. Lo básico -->
+      <p class="titulo-grupo">Datos básicos</p>
+      <ion-input mode="md" fill="outline" label="Nombre de la receta" labelPlacement="floating"
+                 [(ngModel)]="form.nombre" [counter]="true" maxlength="60"></ion-input>
+      <ion-input mode="md" fill="outline" label="Descripción corta" labelPlacement="floating"
+                 placeholder="Ej.: Cena ligera y rápida" [(ngModel)]="form.subtitulo"></ion-input>
+      <ion-input mode="md" fill="outline" label="Tipo de plato" labelPlacement="floating"
+                 placeholder="Ej.: Proteína + verduras" [(ngModel)]="form.enfoque"></ion-input>
+
+      <!-- 2. Foto -->
+      <p class="titulo-grupo">Foto</p>
+      <div class="fotos">
+        @for (f of fotos; track f.ruta) {
+          <button class="foto" [class.elegida]="form.foto === f.ruta" (click)="form.foto = f.ruta">
+            <img [src]="f.ruta" [alt]="f.nombre" />
+          </button>
+        }
+      </div>
+
+      <!-- 3. Números -->
+      <p class="titulo-grupo">Tiempo y raciones</p>
+      <div class="fila">
+        <ion-input mode="md" fill="outline" type="number" min="1" label="Minutos" labelPlacement="floating"
+                   [(ngModel)]="form.tiempoMin"></ion-input>
+        <ion-input mode="md" fill="outline" type="number" min="1" label="Raciones" labelPlacement="floating"
+                   [(ngModel)]="form.raciones"></ion-input>
+      </div>
+      <ion-segment [(ngModel)]="form.dificultad">
+        <ion-segment-button value="FACIL"><ion-label>Fácil</ion-label></ion-segment-button>
+        <ion-segment-button value="MEDIA"><ion-label>Media</ion-label></ion-segment-button>
+        <ion-segment-button value="DIFICIL"><ion-label>Difícil</ion-label></ion-segment-button>
+      </ion-segment>
+
+      <p class="titulo-grupo">Nutrición y coste (por ración)</p>
+      <div class="fila tres">
+        <ion-input mode="md" fill="outline" type="number" min="0" label="kcal" labelPlacement="floating"
+                   [(ngModel)]="form.calorias"></ion-input>
+        <ion-input mode="md" fill="outline" type="number" min="0" label="Proteína (g)" labelPlacement="floating"
+                   [(ngModel)]="form.proteinaG"></ion-input>
+        <ion-input mode="md" fill="outline" type="number" min="0" step="0.1" label="Coste (€)"
+                   labelPlacement="floating" [(ngModel)]="form.costeRacion"></ion-input>
+      </div>
+
+      <!-- 4. Etiquetas y grupos -->
+      <p class="titulo-grupo">Preferencias</p>
+      <div class="chips">
+        @for (e of etiquetas; track e.valor) {
+          <ion-chip class="pildora" [class.activo]="form.etiquetas.includes(e.valor)" (click)="alternarEtiqueta(e.valor)">
+            {{ e.texto }}</ion-chip>
+        }
+      </div>
+
+      <p class="titulo-grupo">Grupos de alimentos que aporta</p>
+      <div class="chips">
+        @for (g of grupos; track g) {
+          <ion-chip class="pildora" [class.activo]="form.grupos.includes(g)" (click)="alternarGrupo(g)">{{ g }}</ion-chip>
+        }
+      </div>
+
+      <!-- 5. Ingredientes (lista que crece) -->
+      <p class="titulo-grupo">Ingredientes</p>
+      @for (ing of form.ingredientes; track $index) {
+        <div class="ingrediente">
+          <ion-input mode="md" fill="outline" placeholder="Ingrediente" [(ngModel)]="ing.nombre"
+                     aria-label="Ingrediente"></ion-input>
+          <ion-input mode="md" fill="outline" placeholder="Cantidad" [(ngModel)]="ing.cantidad"
+                     aria-label="Cantidad"></ion-input>
+          <ion-select mode="md" fill="outline" interface="popover" [(ngModel)]="ing.categoria" aria-label="Sección">
+            @for (c of categorias; track c) {
+              <ion-select-option [value]="c">{{ textosCategoria[c] }}</ion-select-option>
+            }
+          </ion-select>
+          <ion-button fill="clear" color="medium" (click)="quitarIngrediente($index)" aria-label="Quitar ingrediente"
+                      [disabled]="form.ingredientes.length === 1">
+            <ion-icon slot="icon-only" name="close"></ion-icon>
+          </ion-button>
+        </div>
+      }
+      <ion-button fill="clear" size="small" (click)="anadirIngrediente()">
+        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>Añadir ingrediente
+      </ion-button>
+
+      <!-- 6. Pasos (lista que crece) -->
+      <p class="titulo-grupo">Paso a paso</p>
+      @for (paso of form.pasos; track $index) {
+        <div class="paso">
+          <span class="numero">{{ $index + 1 }}</span>
+          <ion-textarea mode="md" fill="outline" [autoGrow]="true" placeholder="Describe este paso…"
+                        [(ngModel)]="form.pasos[$index]" aria-label="Paso"></ion-textarea>
+          <ion-button fill="clear" color="medium" (click)="quitarPaso($index)" aria-label="Quitar paso"
+                      [disabled]="form.pasos.length === 1">
+            <ion-icon slot="icon-only" name="close"></ion-icon>
+          </ion-button>
+        </div>
+      }
+      <ion-button fill="clear" size="small" (click)="anadirPaso()">
+        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>Añadir paso
+      </ion-button>
+
+      <!-- 7. Publicar -->
+      <ion-list [inset]="true" class="publicar">
+        <ion-item>
+          <ion-toggle [(ngModel)]="publicar">Publicar en el catálogo</ion-toggle>
+        </ion-item>
+      </ion-list>
+      <p class="ayuda">{{ publicar ? 'Todos los usuarios la verán.' : 'Se guardará como borrador: solo tú la verás.' }}</p>
+
+      @if (errores.length > 0) {
+        <ul class="errores">
+          @for (e of errores; track e) {
+            <li>{{ e }}</li>
+          }
+        </ul>
+      }
+
+      <ion-button expand="block" [disabled]="errores.length > 0" (click)="guardar()"
+                  routerLink="/app/perfil/recetas" routerDirection="back">
+        {{ editando ? 'Guardar cambios' : 'Crear receta' }}
+      </ion-button>
+    </div>
+  }
+</ion-content>

@@ -10,6 +10,17 @@
                  (keyup.enter)="anadir()" aria-label="Producto">
         <ion-icon slot="start" name="cart-outline" aria-hidden="true"></ion-icon>
       </ion-input>
+      @if (sugerenciasCatalogo.length > 0) {
+        <ion-list [inset]="true" class="catalogo">
+          @for (s of sugerenciasCatalogo; track s.nombre) {
+            <ion-item [button]="true" [detail]="false" (click)="elegirDelCatalogo(s)">
+              <ion-icon slot="start" name="add-circle-outline" color="primary" aria-hidden="true"></ion-icon>
+              <ion-label>{{ s.nombre }}</ion-label>
+              <ion-note slot="end">{{ textosCategoria[s.categoria] }}</ion-note>
+            </ion-item>
+          }
+        </ion-list>
+      }
       <div class="fila">
         <ion-input mode="md" fill="outline" placeholder="Cantidad" [(ngModel)]="cantidad"
                    (keyup.enter)="anadir()" aria-label="Cantidad"></ion-input>

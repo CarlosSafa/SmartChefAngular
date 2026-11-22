@@ -9,6 +9,7 @@ import { COLECCIONES, RECETAS, TEXTOS_DIFICULTAD, TEXTOS_ETIQUETA, alternarFavor
 import { faltan, tengo } from '../../datos/despensa';
 import { generarListaCompra } from '../../datos/compra';
 import { registrarComida } from '../../datos/historial';
+import { euros } from '../../datos/fechas';
 import { Receta } from '../../modelos/receta';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
 import { ChipIngredientesComponent } from '../../componentes/chip-ingredientes/chip-ingredientes.component';
@@ -29,6 +30,7 @@ export class RecetaDetallePage {
   textosEtiqueta = TEXTOS_ETIQUETA;
   colecciones = COLECCIONES;
   tengo = tengo; // así la plantilla puede usar la función
+  euros = euros;
 
   // Mensajes de confirmación que aparecen tras pulsar un botón
   mensajeLista = '';
@@ -58,9 +60,13 @@ export class RecetaDetallePage {
 
   generarLista(receta: Receta) {
     const anadidos = generarListaCompra(receta);
-    this.mensajeLista = anadidos > 0
-      ? `Hemos apuntado ${anadidos} ingrediente${anadidos === 1 ? '' : 's'} en tu lista.`
-      : 'Ya tenías todo apuntado en la lista.';
+    if (anadidos === 0) {
+      this.mensajeLista = 'Ya tenías todo apuntado en la lista.';
+    } else if (anadidos === 1) {
+      this.mensajeLista = 'Hemos apuntado 1 ingrediente en tu lista.';
+    } else {
+      this.mensajeLista = 'Hemos apuntado ' + anadidos + ' ingredientes en tu lista.';
+    }
   }
 
   guardarCocinada(receta: Receta) {

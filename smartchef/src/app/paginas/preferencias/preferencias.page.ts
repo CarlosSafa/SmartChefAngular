@@ -5,7 +5,7 @@ import { IonHeader, IonToolbar, IonButtons, IonBackButton, IonContent, IonButton
 import { DESPENSA } from '../../datos/despensa';
 import { FILTRO_ETIQUETAS, FILTRO_INGREDIENTES, alternarFiltroEtiqueta, alternarFiltroIngrediente,
   quitarFiltros } from '../../datos/filtros';
-import { RECETAS, TEXTOS_ETIQUETA } from '../../datos/recetas';
+import { TEXTOS_ETIQUETA, recetasPublicadas } from '../../datos/recetas';
 import { Etiqueta } from '../../modelos/receta';
 import { CabeceraPaginaComponent } from '../../componentes/cabecera-pagina/cabecera-pagina.component';
 import { EstadoVacioComponent } from '../../componentes/estado-vacio/estado-vacio.component';
@@ -33,7 +33,7 @@ export class PreferenciasPage {
   get numResultados(): number {
     const ingredientes = this.filtroIngredientes();
     const etiquetas = this.filtroEtiquetas();
-    return RECETAS().filter(r =>
+    return recetasPublicadas().filter(r =>
       etiquetas.every(e => r.etiquetas.includes(e)) &&
       (ingredientes.length === 0 || r.ingredientes.some(i => ingredientes.includes(i.nombre)))
     ).length;

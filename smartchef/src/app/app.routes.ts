@@ -41,6 +41,15 @@ export const routes: Routes = [
 
       { path: 'perfil',
         loadComponent: () => import('./paginas/perfil/perfil.page').then(m => m.PerfilPage) },
+      // Zona del chef (dentro de la pestaña Perfil). Las fijas antes de las que llevan :id
+      { path: 'perfil/recetas',
+        loadComponent: () => import('./paginas/mis-recetas/mis-recetas.page').then(m => m.MisRecetasPage) },
+      { path: 'perfil/recetas/nueva',
+        loadComponent: () => import('./paginas/receta-form/receta-form.page').then(m => m.RecetaFormPage) },
+      { path: 'perfil/recetas/:id/editar',
+        loadComponent: () => import('./paginas/receta-form/receta-form.page').then(m => m.RecetaFormPage) },
+      { path: 'perfil/informes',
+        loadComponent: () => import('./paginas/informes/informes.page').then(m => m.InformesPage) },
 
       { path: '', redirectTo: 'inicio', pathMatch: 'full' },
     ],

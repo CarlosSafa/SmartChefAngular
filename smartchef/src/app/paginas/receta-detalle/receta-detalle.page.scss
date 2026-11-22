@@ -62,7 +62,7 @@ ion-button.redondo { --color: var(--ion-color-tertiary); }
 
 .datos-clave {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--app-borde);
@@ -70,7 +70,21 @@ ion-button.redondo { --color: var(--ion-color-tertiary); }
   div { text-align: center; }
   span { display: block; font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
     color: var(--ion-color-medium); }
-  strong { display: block; margin-top: 2px; font-size: 14px; }
+  strong { display: block; margin-top: 2px; font-size: 13px; }
+}
+
+.autor { margin: 10px 0 0; font-size: 13px; color: var(--ion-color-medium); }
+
+.aviso-estado {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--ion-color-warning-shade);
+  background: rgba(var(--ion-color-warning-rgb), .14);
 }
 
 .etiquetas {

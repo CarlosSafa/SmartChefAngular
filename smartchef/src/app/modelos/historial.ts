@@ -1,12 +1,10 @@
 import { Receta } from './receta';
 
-// Lo que Julián cocinó un día concreto
 export interface RegistroComida {
   id: number;
-  dia: string;        // "Lun", "Mar"…
-  fecha: string;      // "16 nov"
+  fecha: string;      // "AAAA-MM-DD": con la fecha de verdad podemos agrupar por semanas
   momento: 'COMIDA' | 'CENA';
-  receta: Receta;     // la receta completa, como los habitantes de AquaPedia
+  receta: Receta;
   repetiria: boolean;
   nota?: string;
 }

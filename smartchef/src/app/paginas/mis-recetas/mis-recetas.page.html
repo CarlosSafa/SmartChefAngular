@@ -1,0 +1,79 @@
+<ion-header [translucent]="true" class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/perfil"></ion-back-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (esGestor()) {
+    <app-cabecera-pagina titulo="Mis recetas" [subtitulo]="subtitulo" [conAvatar]="false" />
+
+    <div class="contenido">
+      <ion-button expand="block" routerLink="/app/perfil/recetas/nueva">
+        <ion-icon slot="start" name="add-circle" aria-hidden="true"></ion-icon>
+        Crear nueva receta
+      </ion-button>
+
+      <div class="estadisticas">
+        <div><strong>{{ misRecetas.length }}</strong><span>Recetas</span></div>
+        <div><strong>{{ cuantas('PUBLICADA') }}</strong><span>Publicadas</span></div>
+        <div><strong>{{ cuantas('BORRADOR') }}</strong><span>Borradores</span></div>
+      </div>
+
+      <div class="filtros">
+        <ion-chip class="pildora" [class.activo]="filtro === 'TODAS'" (click)="filtro = 'TODAS'">
+          Todas {{ misRecetas.length }}</ion-chip>
+        <ion-chip class="pildora" [class.activo]="filtro === 'PUBLICADA'" (click)="filtro = 'PUBLICADA'">
+          Publicadas {{ cuantas('PUBLICADA') }}</ion-chip>
+        <ion-chip class="pildora" [class.activo]="filtro === 'BORRADOR'" (click)="filtro = 'BORRADOR'">
+          Borradores {{ cuantas('BORRADOR') }}</ion-chip>
+        <ion-chip class="pildora" [class.activo]="filtro === 'RETIRADA'" (click)="filtro = 'RETIRADA'">
+          Retiradas {{ cuantas('RETIRADA') }}</ion-chip>
+      </div>
+
+      <div class="cabecera-lista">
+        <h2 class="titulo-seccion">Recetas recientes</h2>
+        <a routerLink="/app/perfil/informes">Ver populares</a>
+      </div>
+
+      @for (r of visibles; track r.id) {
+        <div class="fila-receta" [class.retirada]="r.estado === 'RETIRADA'">
+          <img [src]="r.foto" [alt]="r.nombre" [routerLink]="['/app/inicio/receta', r.id]" />
+          <div class="info">
+            <h3>{{ r.nombre }}</h3>
+            <p>{{ r.tiempoMin }} min · {{ r.vistas }} vistas{{ sesion().rol === 'ADMIN' ? ' · ' + r.autor : '' }}</p>
+            <div class="acciones">
+              @switch (r.estado) {
+                @case ('PUBLICADA') { <span class="estado publicada">Publicada</span> }
+                @case ('BORRADOR') {
+                  <button class="estado borrador" (click)="publicar(r)">Borrador · Publicar</button>
+                }
+                @case ('RETIRADA') { <span class="estado retirada">Retirada</span> }
+              }
+              <ion-button size="small" fill="outline" [routerLink]="['/app/perfil/recetas', r.id, 'editar']">Editar</ion-button>
+              @if (r.estado === 'RETIRADA') {
+                <ion-button size="small" fill="clear" (click)="recuperar(r)" aria-label="Recuperar receta">
+                  <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+                </ion-button>
+              } @else {
+                <ion-button size="small" fill="clear" color="danger" (click)="retirar(r)" aria-label="Retirar receta">
+                  <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+                </ion-button>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <app-estado-vacio icono="restaurant-outline" titulo="No hay recetas aquí"
+                          texto="Cambia el filtro o crea tu primera receta." />
+      }
+    </div>
+  } @else {
+    <app-estado-vacio icono="lock-closed-outline" titulo="Solo para chefs"
+                      texto="Inicia sesión con una cuenta de chef o de administrador para gestionar recetas.">
+      <ion-button routerLink="/app/perfil">Volver al perfil</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>

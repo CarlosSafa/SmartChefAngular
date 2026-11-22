@@ -6,6 +6,8 @@ import { IonContent, IonList, IonItem, IonItemSliding, IonItemOptions, IonItemOp
 import { LISTA_COMPRA, alternarComprado, anadirALaLista, borrarDeLaLista, estaEnLaLista,
   guardarCompraEnDespensa } from '../../datos/compra';
 import { buscarEnDespensa } from '../../datos/despensa';
+import { buscarEnCatalogo } from '../../datos/ingredientes';
+import { IngredienteCatalogo } from '../../modelos/despensa';
 import { TEXTOS_CATEGORIA } from '../../datos/recetas';
 import { ItemCompra } from '../../modelos/compra';
 import { Categoria } from '../../modelos/receta';
@@ -31,6 +33,17 @@ export class CompraPage {
   nuevo = '';
   cantidad = '';
   categoria: Categoria = 'VERDULERIA';
+
+  // Sugerencias del catálogo mientras escribe
+  get sugerenciasCatalogo(): IngredienteCatalogo[] {
+    return buscarEnCatalogo(this.nuevo).filter(i => i.nombre !== this.nuevo);
+  }
+
+  // Al elegir una sugerencia ponemos también su sección del súper
+  elegirDelCatalogo(ingrediente: IngredienteCatalogo) {
+    this.nuevo = ingrediente.nombre;
+    this.categoria = ingrediente.categoria;
+  }
 
   get yaApuntado(): boolean {
     return this.nuevo.trim() !== '' && estaEnLaLista(this.nuevo);

@@ -67,3 +67,10 @@ ion-select {
   &.aviso { color: var(--ion-color-warning-shade); }
   &.info { color: var(--ion-color-medium); }
 }
+
+ion-list.catalogo {
+  margin: 6px 0 0;
+
+  ion-item { --min-height: 42px; font-size: 14px; }
+  ion-note { font-weight: 400; color: var(--ion-color-medium); font-size: 12px; }
+}

@@ -43,10 +43,14 @@ export function borrarDeLaLista(nombre: string) {
   LISTA_COMPRA.update(lista => lista.filter(i => i.nombre !== nombre));
 }
 
-// Lo comprado pasa a la despensa y sale de la lista
+// Cerrar la lista: lo comprado pasa a la despensa (sumando si ya había) y sale de la lista
 export function guardarCompraEnDespensa() {
   for (const item of LISTA_COMPRA().filter(i => i.comprado)) {
-    anadirIngrediente(item.nombre, item.cantidad);
+    // "200 g" → número 200 y unidad "g" (si no hay número, 1 ud)
+    const partes = item.cantidad.split(' ');
+    const cantidad = parseFloat(partes[0]) || 1;
+    const unidad = partes[1] ?? 'ud';
+    anadirIngrediente(item.nombre, cantidad, unidad);
   }
   LISTA_COMPRA.update(lista => lista.filter(i => !i.comprado));
 }

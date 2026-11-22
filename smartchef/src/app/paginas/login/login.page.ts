@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonRouterLink, IonInputPasswordToggle, IonIcon } from '@ionic/angular';
+import { iniciarSesion } from '../../datos/sesion';
 
 @Component({
   selector: 'app-login',
@@ -26,5 +27,10 @@ export class LoginPage {
 
   get formularioListo(): boolean {
     return this.correoValido && this.contrasena !== '';
+  }
+
+  // Guarda quién ha entrado (y con qué rol) antes de ir a la app
+  entrar() {
+    iniciarSesion(this.correo);
   }
 }

@@ -1,0 +1,72 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/app/perfil"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Recetas populares</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  @if (esGestor()) {
+    <div class="contenido">
+      <p class="titulo-grupo">Periodo</p>
+      <ion-list [inset]="true">
+        <ion-item>
+          <ion-label>Desde</ion-label>
+          <ion-datetime-button datetime="informe-desde" slot="end"></ion-datetime-button>
+        </ion-item>
+        <ion-item>
+          <ion-label>Hasta</ion-label>
+          <ion-datetime-button datetime="informe-hasta" slot="end"></ion-datetime-button>
+        </ion-item>
+      </ion-list>
+
+      <ion-segment [(ngModel)]="tipo">
+        <ion-segment-button value="COCINADAS"><ion-label>Más cocinadas</ion-label></ion-segment-button>
+        <ion-segment-button value="GUARDADAS"><ion-label>Más guardadas</ion-label></ion-segment-button>
+      </ion-segment>
+
+      <p class="ayuda">
+        {{ tipo === 'COCINADAS'
+          ? 'Veces que se han cocinado entre el ' + textoFecha(desde) + ' y el ' + textoFecha(hasta) + '.'
+          : 'Usuarios que la tienen en favoritos.' }}
+      </p>
+
+      @for (p of ranking; track p.receta.id; let i = $index) {
+        <div class="puesto" [routerLink]="['/app/inicio/receta', p.receta.id]">
+          <span class="posicion">{{ i + 1 }}</span>
+          <img [src]="p.receta.foto" alt="" />
+          <div class="datos">
+            <strong>{{ p.receta.nombre }}</strong>
+            <div class="barra"><span [style.width.%]="ancho(p.valor)"></span></div>
+          </div>
+          <span class="valor">{{ p.valor }}</span>
+        </div>
+      } @empty {
+        <app-estado-vacio icono="bar-chart-outline" titulo="Sin datos en estas fechas"
+                          texto="Prueba a ampliar el periodo." />
+      }
+    </div>
+
+    <!-- Los dos calendarios -->
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="informe-desde" presentation="date" locale="es-ES" [firstDayOfWeek]="1" [max]="hasta"
+                      [(ngModel)]="desde" [showDefaultButtons]="true" doneText="Aceptar" cancelText="Cancelar">
+        </ion-datetime>
+      </ng-template>
+    </ion-modal>
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="informe-hasta" presentation="date" locale="es-ES" [firstDayOfWeek]="1" [min]="desde"
+                      [max]="hoy" [(ngModel)]="hasta" [showDefaultButtons]="true" doneText="Aceptar"
+                      cancelText="Cancelar"></ion-datetime>
+      </ng-template>
+    </ion-modal>
+  } @else {
+    <app-estado-vacio icono="lock-closed-outline" titulo="Solo para chefs y administradores">
+      <ion-button routerLink="/app/perfil">Volver al perfil</ion-button>
+    </app-estado-vacio>
+  }
+</ion-content>

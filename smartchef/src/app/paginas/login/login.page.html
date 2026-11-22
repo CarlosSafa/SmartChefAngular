@@ -30,8 +30,11 @@
 
     <!-- routerDirection="root" vacía la pila de Ionic y [replaceUrl]="true" borra el login del historial
          del navegador: después de entrar, la flecha "atrás" ya no vuelve aquí -->
-    <ion-button expand="block" [disabled]="!formularioListo"
+    <ion-button expand="block" [disabled]="!formularioListo" (click)="entrar()"
                 routerLink="/app/inicio" routerDirection="root" [replaceUrl]="true">Iniciar sesión</ion-button>
+
+    <p class="pista">Para probar los roles: <strong>chef&#64;smartchef.es</strong> entra como chef y
+      <strong>admin&#64;smartchef.es</strong> como administrador.</p>
 
     <p class="registro">¿Aún no tienes cuenta? <a routerLink="/registro" [replaceUrl]="true">Regístrate</a></p>
   </div>

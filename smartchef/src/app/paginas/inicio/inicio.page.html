@@ -1,17 +1,40 @@
 <ion-content [fullscreen]="true">
   <div class="zona-segura">
-    <app-cabecera-pagina titulo="¡Hola, Carlos!" subtitulo="Vamos a comer rico y aprovechar lo que tienes." />
+    <app-cabecera-pagina [titulo]="'¡Hola, ' + sesion().nombre + '!'"
+                         subtitulo="Vamos a comer rico y aprovechar lo que tienes." />
   </div>
 
   <div class="contenido">
+    <!-- Solo para chef y administrador -->
+    @if (esGestor()) {
+      <a class="zona-chef" routerLink="/app/perfil/recetas">
+        <ion-icon name="restaurant-outline" aria-hidden="true"></ion-icon>
+        <span><strong>Zona del chef</strong><br>Gestiona tus recetas y mira las más populares</span>
+        <ion-icon name="chevron-forward" aria-hidden="true"></ion-icon>
+      </a>
+    }
+
     <app-tarjeta-variedad [consumidos]="numGrupos" />
+
+    <!-- Lo que caduca pronto: para no tirar comida -->
+    @if (usaPronto.length > 0) {
+      <div class="usa-pronto">
+        <p class="antetitulo"><ion-icon name="alarm-outline" aria-hidden="true"></ion-icon> Úsalo pronto</p>
+        <ul>
+          @for (i of usaPronto; track i.id) {
+            <li><strong>{{ i.nombre }}</strong> · {{ textoCaducidad(i.caduca!) }}</li>
+          }
+        </ul>
+        <ion-button size="small" fill="outline" (click)="usarLoQueCaduca()">Ver recetas para gastarlo</ion-button>
+      </div>
+    }
 
     <ion-button expand="block" class="despensa" routerLink="/app/inicio/despensa">
       <ion-icon slot="start" name="basket-outline" aria-hidden="true"></ion-icon>
       Gestionar despensa
     </ion-button>
 
-    <ion-searchbar placeholder="Buscar receta…" [(ngModel)]="busqueda"></ion-searchbar>
+    <ion-searchbar placeholder="Buscar receta…" [(ngModel)]="busqueda" (ionInput)="alBuscar()"></ion-searchbar>
 
     <h2 class="titulo-seccion">Aplicar filtros</h2>
     <div class="filtros">
@@ -34,16 +57,26 @@
     </div>
 
     <h2 class="titulo-seccion">
-      {{ hayFiltros ? 'Filtrado por tus preferencias' : 'Sugerido para Carlos hoy' }}
+      {{ hayFiltros ? 'Filtrado por tus preferencias' : 'Sugerido para ' + sesion().nombre + ' hoy' }}
+      <span class="contador">({{ recetasFiltradas.length }})</span>
     </h2>
 
     @for (receta of recetasVisibles; track receta.id; let i = $index) {
-      <app-tarjeta-receta class="entrada" [style.--orden]="i" [receta]="receta" />
+      <app-tarjeta-receta class="entrada" [style.--orden]="i % 4" [receta]="receta" />
     } @empty {
       <app-estado-vacio icono="search-outline" titulo="Sin resultados"
                         texto="Prueba con otro nombre o quita algún filtro.">
         <ion-button fill="outline" (click)="limpiar()">Quitar filtros</ion-button>
       </app-estado-vacio>
+    }
+
+    <!-- Paginación: 4 recetas cada vez -->
+    @if (hayMas) {
+      <ion-button expand="block" fill="outline" (click)="cargarMas()">
+        Cargar más recetas ({{ recetasVisibles.length }} de {{ recetasFiltradas.length }})
+      </ion-button>
+    } @else if (recetasFiltradas.length > 4) {
+      <p class="fin">Ya has visto todas las recetas.</p>
     }
   </div>
 </ion-content>

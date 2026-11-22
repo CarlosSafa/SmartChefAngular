@@ -1,0 +1,77 @@
+.contenido { padding: 0 16px 32px; }
+
+.estadisticas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+
+  div {
+    text-align: center;
+    padding: 10px 4px;
+    border-radius: 14px;
+    background: var(--app-superficie);
+    box-shadow: 0 0 0 1px var(--app-borde);
+  }
+  strong { display: block; font-family: var(--app-fuente-titulos); font-size: 22px; }
+  span { font-size: 12px; color: var(--ion-color-medium); }
+}
+
+.filtros {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cabecera-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+
+  a { font-size: 13px; font-weight: 700; color: var(--ion-color-primary); }
+}
+
+/* Cada receta: foto a la izquierda, datos y botones a la derecha */
+.fila-receta {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: var(--app-radio);
+  background: var(--app-superficie);
+  box-shadow: var(--app-sombra);
+
+  img { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; flex-shrink: 0; cursor: pointer; }
+  &.retirada { opacity: .6; } /* las retiradas, más apagadas */
+}
+
+.info {
+  flex: 1;
+  min-width: 0; /* para que el texto largo no rompa la fila */
+
+  h3 { margin: 0; font-size: 15px; line-height: 1.25; }
+  p { margin: 4px 0 8px; font-size: 12px; color: var(--ion-color-medium); }
+}
+
+.acciones {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  ion-button { margin: 0; min-height: 30px; }
+}
+
+.estado {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid transparent;
+  font-family: var(--ion-font-family);
+
+  &.publicada { color: var(--ion-color-primary-contrast); background: var(--ion-color-primary); }
+  &.borrador { color: var(--ion-color-medium); background: transparent; border-color: var(--app-borde); cursor: pointer; }
+  &.retirada { color: var(--ion-color-danger); background: rgba(var(--ion-color-danger-rgb), .1); }
+}

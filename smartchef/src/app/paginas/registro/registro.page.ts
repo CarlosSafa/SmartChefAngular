@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { IonContent, IonInput, IonButton, IonRouterLink, IonInputPasswordToggle, IonIcon,
   IonCheckbox } from '@ionic/angular';
+import { registrarse } from '../../datos/sesion';
 
 @Component({
   selector: 'app-registro',
@@ -23,6 +24,10 @@ export class RegistroPage {
 
   get correoMal(): boolean {
     return this.correo !== '' && !this.correoValido;
+  }
+
+  crearCuenta() {
+    registrarse(this.nombre, this.correo);
   }
 
   get formularioListo(): boolean {

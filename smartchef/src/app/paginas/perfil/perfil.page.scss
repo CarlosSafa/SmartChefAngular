@@ -6,6 +6,17 @@
   p { margin: 2px 0 0; color: var(--ion-color-medium); }
 }
 
+.rol {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+  background: rgba(var(--ion-color-primary-rgb), .12);
+}
+
 .avatar {
   width: 88px;
   height: 88px;

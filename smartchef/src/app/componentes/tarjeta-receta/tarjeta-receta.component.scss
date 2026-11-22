@@ -54,7 +54,8 @@ ion-card { position: relative; } /* para colocar el corazón encima con position
 
 .meta {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
   font-size: 12px;
   color: var(--ion-color-medium);
 

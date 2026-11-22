@@ -11,24 +11,55 @@
                        subtitulo="Añade lo que tienes en tu despensa para descubrir recetas que puedas preparar ya mismo." />
 
   <div class="contenido">
+    <!-- ── Añadir ── -->
     <h2 class="titulo-seccion">Añadir nuevo ingrediente</h2>
     <ion-input mode="md" fill="outline" placeholder="Escribe un ingrediente (ej. Cebolla)…"
                [(ngModel)]="nuevo" (keyup.enter)="anadir(nuevo)" aria-label="Nuevo ingrediente">
       <ion-icon slot="start" name="search-outline" aria-hidden="true"></ion-icon>
     </ion-input>
-    <div class="anadir">
-      <ion-input mode="md" fill="outline" placeholder="Cantidad (opcional)"
-                 [(ngModel)]="cantidad" (keyup.enter)="anadir(nuevo)" aria-label="Cantidad"></ion-input>
-      <ion-button (click)="anadir(nuevo)" [disabled]="nuevo.trim() === '' || yaLoTengo !== ''">
-        <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>
-        Añadir
-      </ion-button>
+
+    <!-- Sugerencias del catálogo mientras escribe -->
+    @if (sugerenciasCatalogo.length > 0) {
+      <ion-list [inset]="true" class="catalogo">
+        @for (s of sugerenciasCatalogo; track s.nombre) {
+          <ion-item [button]="true" [detail]="false" (click)="elegirDelCatalogo(s)">
+            <ion-icon slot="start" name="add-circle-outline" color="primary" aria-hidden="true"></ion-icon>
+            <ion-label>{{ s.nombre }}</ion-label>
+          </ion-item>
+        }
+      </ion-list>
+    }
+
+    <div class="fila">
+      <ion-input mode="md" fill="outline" type="number" min="0" label="Cantidad" labelPlacement="floating"
+                 [(ngModel)]="cantidad"></ion-input>
+      <ion-select mode="md" fill="outline" label="Unidad" labelPlacement="floating" interface="popover"
+                  [(ngModel)]="unidad">
+        @for (u of unidades; track u) {
+          <ion-select-option [value]="u">{{ u }}</ion-select-option>
+        }
+      </ion-select>
     </div>
 
-    <!-- Mensajes debajo del formulario -->
+    <ion-list [inset]="true" class="caducidad">
+      <ion-item>
+        <ion-toggle [(ngModel)]="conCaducidad">Tiene fecha de caducidad</ion-toggle>
+      </ion-item>
+      @if (conCaducidad) {
+        <ion-item>
+          <ion-input type="date" label="Caduca el" [min]="hoy" [(ngModel)]="caduca"></ion-input>
+        </ion-item>
+      }
+    </ion-list>
+
+    <ion-button expand="block" (click)="anadir(nuevo)" [disabled]="nuevo.trim() === '' || yaLoTengo !== ''">
+      <ion-icon slot="start" name="add" aria-hidden="true"></ion-icon>
+      Añadir a la despensa
+    </ion-button>
+
     @if (yaLoTengo) {
       <p class="mensaje aviso"><ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
-        Ya tienes «{{ yaLoTengo }}» en la despensa.</p>
+        Ya tienes «{{ yaLoTengo }}». Tócalo en la lista para cambiar la cantidad.</p>
     } @else if (ultimoAnadido) {
       <p class="mensaje hecho"><ion-icon name="checkmark-circle" aria-hidden="true"></ion-icon>
         Añadido: {{ ultimoAnadido }}</p>
@@ -46,28 +77,29 @@
       </div>
     }
 
+    <!-- ── Lo que tengo ── -->
     <div class="cabecera-lista">
-      <h2 class="titulo-seccion">En mi cocina ({{ despensa().length }})</h2>
-      @if (despensa().length > 0) {
+      <h2 class="titulo-seccion">En mi cocina ({{ despensa.length }})</h2>
+      @if (despensa.length > 0) {
         <ion-button fill="clear" size="small" (click)="vaciar()">Vaciar todo</ion-button>
       }
     </div>
 
-    @if (despensa().length > 0) {
+    @if (despensa.length > 0) {
+      <p class="ayuda">Ordenado por caducidad. Toca un ingrediente para cambiar la cantidad o la fecha.</p>
       <ion-list [inset]="true">
-        @for (ingrediente of despensa(); track ingrediente.id) {
-          <ion-item>
+        @for (ingrediente of despensa; track ingrediente.id) {
+          <ion-item [button]="true" [detail]="false" (click)="abrirEdicion(ingrediente)">
             <ion-icon slot="start" name="checkbox" color="primary" aria-hidden="true"></ion-icon>
             <ion-label>
               <h3>{{ ingrediente.nombre }}</h3>
-              @if (ingrediente.cantidad) {
-                <p>{{ ingrediente.cantidad }}</p>
-              }
+              <p>{{ ingrediente.cantidad }} {{ ingrediente.unidad }}</p>
             </ion-label>
-            <ion-button slot="end" fill="clear" color="medium" (click)="quitar(ingrediente.id)"
-                        aria-label="Quitar ingrediente">
-              <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
-            </ion-button>
+            @if (ingrediente.caduca) {
+              <span slot="end" class="caduca" [class]="colorCaducidad(ingrediente.caduca)">
+                {{ textoCaducidad(ingrediente.caduca) }}
+              </span>
+            }
           </ion-item>
         }
       </ion-list>
@@ -82,4 +114,49 @@
       </app-estado-vacio>
     }
   </div>
+
+  <!-- Ventana para editar un ingrediente (cantidad 0 = quitarlo) -->
+  <ion-modal [isOpen]="editando !== undefined" (didDismiss)="editando = undefined"
+             [initialBreakpoint]="0.6" [breakpoints]="[0, 0.6, 0.9]">
+    <ng-template>
+      <ion-content class="ion-padding">
+        @if (editando; as e) {
+          <div class="cabecera-modal">
+            <h2>{{ e.nombre }}</h2>
+            <ion-button fill="clear" (click)="editando = undefined">Cancelar</ion-button>
+          </div>
+
+          <div class="fila">
+            <ion-input mode="md" fill="outline" type="number" min="0" label="Cantidad" labelPlacement="floating"
+                       [(ngModel)]="editCantidad" helperText="Pon 0 para quitarlo"></ion-input>
+            <ion-select mode="md" fill="outline" label="Unidad" labelPlacement="floating" interface="popover"
+                        [(ngModel)]="editUnidad">
+              @for (u of unidades; track u) {
+                <ion-select-option [value]="u">{{ u }}</ion-select-option>
+              }
+            </ion-select>
+          </div>
+
+          <ion-list [inset]="true" class="caducidad">
+            <ion-item>
+              <ion-toggle [(ngModel)]="editConCaducidad">Tiene fecha de caducidad</ion-toggle>
+            </ion-item>
+            @if (editConCaducidad) {
+              <ion-item>
+                <ion-input type="date" label="Caduca el" [(ngModel)]="editCaduca"></ion-input>
+              </ion-item>
+            }
+          </ion-list>
+
+          <ion-button expand="block" (click)="guardarEdicion()">
+            {{ (editCantidad || 0) <= 0 ? 'Quitar de la despensa' : 'Guardar cambios' }}
+          </ion-button>
+          <ion-button expand="block" fill="clear" color="danger" (click)="quitar(e.id)">
+            <ion-icon slot="start" name="trash-outline" aria-hidden="true"></ion-icon>
+            Eliminar
+          </ion-button>
+        }
+      </ion-content>
+    </ng-template>
+  </ion-modal>
 </ion-content>

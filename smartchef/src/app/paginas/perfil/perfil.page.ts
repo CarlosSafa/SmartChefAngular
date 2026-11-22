@@ -6,6 +6,7 @@ import { RECETAS } from '../../datos/recetas';
 import { HISTORIAL } from '../../datos/historial';
 import { DESPENSA } from '../../datos/despensa';
 import { CREDITOS } from '../../datos/creditos';
+import { SESION, TEXTOS_ROL, esGestor } from '../../datos/sesion';
 
 @Component({
   selector: 'app-perfil',
@@ -16,6 +17,9 @@ import { CREDITOS } from '../../datos/creditos';
 })
 export class PerfilPage {
   creditos = CREDITOS;
+  sesion = SESION;
+  textosRol = TEXTOS_ROL;
+  esGestor = esGestor;
   creditosAbiertos = false; // ¿se ve la ventana "Acerca de y créditos"?
 
   // Para que el interruptor salga encendido si el modo oscuro ya estaba puesto

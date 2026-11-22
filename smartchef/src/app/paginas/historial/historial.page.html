@@ -5,13 +5,37 @@
   </div>
 
   <div class="contenido">
-    <!-- Análisis calculado a partir de lo que ha comido -->
+    <!-- Cambiar de semana -->
+    <div class="selector-semana">
+      <ion-button fill="clear" (click)="semanaAnterior()" aria-label="Semana anterior">
+        <ion-icon slot="icon-only" name="chevron-back"></ion-icon>
+      </ion-button>
+      <div>
+        <strong>{{ semana === 0 ? 'Esta semana' : semana === -1 ? 'Semana pasada' : 'Hace ' + (-semana) + ' semanas' }}</strong>
+        <span>{{ textoFecha(lunes) }} – {{ textoFecha(domingo) }}</span>
+      </div>
+      <ion-button fill="clear" (click)="semanaSiguiente()" [disabled]="semana === 0" aria-label="Semana siguiente">
+        <ion-icon slot="icon-only" name="chevron-forward"></ion-icon>
+      </ion-button>
+    </div>
+
+    <!-- Resumen de la semana -->
+    <div class="resumen">
+      <div><strong>{{ registrosSemana.length }}</strong><span>Platos</span></div>
+      <div><strong>{{ caloriasSemana }}</strong><span>kcal en total</span></div>
+      <div><strong>{{ mediaDiaria }}</strong><span>kcal / día</span></div>
+    </div>
+
     <div class="analisis">
       <h3>Análisis de la semana</h3>
-      <p>¡Buen trabajo, Carlos! Llevas {{ historial().length }} platos y has cubierto
-        <strong>{{ numCubiertos }} de 12</strong> grupos de alimentos.</p>
-      @if (gruposQueFaltan.length > 0) {
-        <p class="consejo">Para la próxima, prueba a incluir: {{ gruposQueFaltan.join(', ') }}.</p>
+      @if (registrosSemana.length > 0) {
+        <p>¡Buen trabajo, {{ sesion().nombre }}! Has cubierto <strong>{{ gruposSemana.length }} de 12</strong>
+          grupos de alimentos.</p>
+        @if (gruposQueFaltan.length > 0) {
+          <p class="consejo">Para la próxima, prueba a incluir: {{ gruposQueFaltan.join(', ') }}.</p>
+        }
+      } @else {
+        <p>No hay nada apuntado esta semana.</p>
       }
     </div>
 
@@ -21,42 +45,47 @@
       <ion-segment-button value="CENA"><ion-label>Cenas</ion-label></ion-segment-button>
     </ion-segment>
 
-    @if (visibles.length > 0) {
-      <ion-list [inset]="true">
-        @for (r of visibles; track r.id) {
-          <ion-item-sliding>
-            <ion-item [routerLink]="['/app/inicio/receta', r.receta.id]" [button]="true" [detail]="false">
-              <div slot="start" class="fecha">
-                <strong>{{ r.dia }}</strong>
-                <span>{{ r.fecha }}</span>
-              </div>
-              <ion-label>
-                <h3>{{ r.receta.nombre }}</h3>
-                <div class="chips">
-                  <span class="chip">{{ r.receta.enfoque }}</span>
-                  @switch (r.momento) {
-                    @case ('COMIDA') { <span class="momento"><ion-icon name="sunny-outline" aria-hidden="true"></ion-icon> Comida</span> }
-                    @case ('CENA') { <span class="momento"><ion-icon name="moon-outline" aria-hidden="true"></ion-icon> Cena</span> }
-                  }
-                </div>
-                @if (r.nota) {
-                  <p class="nota">«{{ r.nota }}»</p>
-                }
-              </ion-label>
-              <ion-icon slot="end" [name]="r.repetiria ? 'checkmark-circle-outline' : 'remove-circle-outline'"
-                        [color]="r.repetiria ? 'primary' : 'medium'" aria-label="¿La repetiría?"></ion-icon>
-            </ion-item>
-            <ion-item-options side="end">
-              <ion-item-option color="danger" (click)="borrar(r)">Borrar</ion-item-option>
-            </ion-item-options>
-          </ion-item-sliding>
+    <!-- Los 7 días -->
+    @for (dia of dias; track dia.fecha) {
+      <div class="dia" [class.hoy]="dia.fecha === hoy">
+        <span class="nombre-dia">{{ textoDia(dia.fecha) }} {{ textoFecha(dia.fecha) }}{{ dia.fecha === hoy ? ' · hoy' : '' }}</span>
+        @if (dia.registros.length > 0) {
+          <span class="kcal"><ion-icon name="flame-outline" aria-hidden="true"></ion-icon>{{ dia.calorias }} kcal</span>
         }
-      </ion-list>
-    } @else {
-      <app-estado-vacio icono="calendar-outline" titulo="Nada apuntado"
-                        texto="Registra lo que cocines para ver tu variedad semanal.">
-        <ion-button routerLink="/app/historial/nuevo">Registrar comida</ion-button>
-      </app-estado-vacio>
+      </div>
+
+      @if (dia.registros.length > 0) {
+        <ion-list [inset]="true">
+          @for (r of dia.registros; track r.id) {
+            <ion-item-sliding>
+              <ion-item [routerLink]="['/app/inicio/receta', r.receta.id]" [button]="true" [detail]="false">
+                <img slot="start" class="miniatura" [src]="r.receta.foto" alt="" />
+                <ion-label>
+                  <h3>{{ r.receta.nombre }}</h3>
+                  <div class="chips">
+                    <span class="chip">{{ r.receta.enfoque }}</span>
+                    @switch (r.momento) {
+                      @case ('COMIDA') { <span class="momento"><ion-icon name="sunny-outline" aria-hidden="true"></ion-icon> Comida</span> }
+                      @case ('CENA') { <span class="momento"><ion-icon name="moon-outline" aria-hidden="true"></ion-icon> Cena</span> }
+                    }
+                    <span class="momento">{{ r.receta.calorias }} kcal</span>
+                  </div>
+                  @if (r.nota) {
+                    <p class="nota">«{{ r.nota }}»</p>
+                  }
+                </ion-label>
+                <ion-icon slot="end" [name]="r.repetiria ? 'checkmark-circle-outline' : 'remove-circle-outline'"
+                          [color]="r.repetiria ? 'primary' : 'medium'" aria-label="¿La repetiría?"></ion-icon>
+              </ion-item>
+              <ion-item-options side="end">
+                <ion-item-option color="danger" (click)="borrar(r)">Borrar</ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          }
+        </ion-list>
+      } @else {
+        <p class="vacio">{{ dia.fecha > hoy ? 'Todavía no ha llegado' : 'Nada apuntado' }}</p>
+      }
     }
   </div>
 

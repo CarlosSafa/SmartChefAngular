@@ -35,7 +35,7 @@
 
     <!-- Solo se puede pulsar con todo rellenado. [replaceUrl]="true": tras crear la cuenta,
          la flecha "atrás" del navegador ya no vuelve a esta pantalla -->
-    <ion-button expand="block" [disabled]="!formularioListo"
+    <ion-button expand="block" [disabled]="!formularioListo" (click)="crearCuenta()"
                 routerLink="/app/inicio" routerDirection="root" [replaceUrl]="true">Crear mi cuenta</ion-button>
 
     <p class="registro">¿Ya tienes cuenta? <a routerLink="/login" [replaceUrl]="true">Inicia sesión</a></p>

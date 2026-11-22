@@ -1,0 +1,49 @@
+.contenido { padding: 4px 16px 32px; }
+
+.titulo-grupo { margin: 12px 4px 8px; }
+
+ion-list { margin: 0 0 16px; }
+
+.ayuda { margin: 10px 4px 16px; font-size: 13px; color: var(--ion-color-medium); }
+
+/* Cada puesto del ranking con su barra */
+.puesto {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: var(--app-radio);
+  background: var(--app-superficie);
+  box-shadow: var(--app-sombra);
+  cursor: pointer;
+
+  img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; }
+}
+
+.posicion {
+  width: 22px;
+  text-align: center;
+  font-family: var(--app-fuente-titulos);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ion-color-primary);
+}
+
+.datos {
+  flex: 1;
+  min-width: 0;
+
+  strong { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+
+.barra {
+  height: 8px;
+  margin-top: 6px;
+  border-radius: 8px;
+  background: var(--app-verde-suave);
+
+  span { display: block; height: 100%; border-radius: 8px; background: var(--ion-color-primary); }
+}
+
+.valor { font-weight: 700; font-size: 16px; min-width: 28px; text-align: right; }
